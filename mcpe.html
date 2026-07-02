@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的世界操作系统 - Minecraft PE 下载</title>
+    <link rel="icon" type="image/x-icon" href="https://mc.163.com/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        minecraft: {
+                            green: '#7CFC00',
+                            darkgreen: '#228B22',
+                            brown: '#8B4513',
+                            sand: '#F4A460',
+                            stone: '#A9A9A9',
+                            dirt: '#CD853F',
+                            wood: '#DEB887',
+                            blue: '#1E90FF',
+                            red: '#FF6347',
+                            yellow: '#FFD700'
+                        }
+                    },
+                    fontFamily: {
+                        minecraft: ['Minecraft', 'monospace']
+                    },
+                    animation: {
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+                        'bounce-glow': 'bounce-glow 2s ease-in-out infinite',
+                        'spin-slow': 'spin 3s linear infinite',
+                        'pixel-pulse': 'pixel-pulse 1.5s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        'pulse-glow': {
+                            '0%, 100%': { boxShadow: '0 0 5px rgba(124, 252, 0, 0.5)' },
+                            '50%': { boxShadow: '0 0 20px rgba(124, 252, 0, 0.8), 0 0 30px rgba(124, 252, 0, 0.6)' }
+                        },
+                        'bounce-glow': {
+                            '0%, 100%': { 
+                                transform: 'translateY(0)',
+                                boxShadow: '0 0 5px rgba(124, 252, 0, 0.5)'
+                            },
+                            '50%': { 
+                                transform: 'translateY(-10px)',
+                                boxShadow: '0 0 20px rgba(124, 252, 0, 0.8), 0 0 30px rgba(124, 252, 0, 0.6)'
+                            }
+                        },
+                        'pixel-pulse': {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.05)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .pixel-border {
+                border-width: 4px;
+                border-style: solid;
+                border-color: #fff #666 #666 #fff;
+            }
+            .pixel-border-reverse {
+                border-width: 4px;
+                border-style: solid;
+                border-color: #666 #fff #fff #666;
+            }
+            .btn-pixel {
+                @apply pixel-border bg-minecraft-green hover:bg-minecraft-darkgreen text-black font-bold transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg;
+            }
+            .btn-pixel-secondary {
+                @apply pixel-border bg-minecraft-yellow hover:bg-yellow-500 text-black font-bold transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg;
+            }
+            .feature-card {
+                @apply bg-gray-800/90 pixel-border p-4 hover:scale-105 transition-transform duration-300;
+            }
+            .pixel-cursor {
+                cursor: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgBAMAAACBVGfHAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAnUExURQAAAA4/NgglIKT98CvHrDPryxVjVR6Kd2hOHkk2FSgeC4lnJ////z+CzEgAAAABdFJOUwBA5thmAAAAAWJLR0QMgbNRYwAAAAd0SU1FB+kLBw0aAzZk0XAAAABrSURBVCjPnc9REYAgEATQq7AVtgIVrHAVqEAFKlCBCpYTUUcBAcf7uI83ezezAkCKaYDGYAZLKQ18imgd0X8RRa7Rg1Ng+5DEKR2kD0msG4Pw+fINCNCHARCkxDUMgPuO/u5bw+V2CsdpARs21yTtSf+dVAAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNS0xMS0wN1QxMzoyNjowMStwMDowMCLQnJkAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjUtMTEtMDdUMTM6MjY6MDErMDA6MDDlL2cXAAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI1LTExLTA3VDEzOjI2OjAxKzAwOjAwb5fL1wAAAABJRU5ErkJggg=='), auto;
+            }
+            .content-box {
+                @apply bg-gray-900/80 pixel-border p-6 backdrop-blur-sm;
+            }
+        }
+    </style>
+    <style>
+        @font-face {
+            font-family: 'Minecraft';
+            src: local('Minecraft'), url('https://download.zoho.com.cn/v1/workdrive/download/yjkvsba4e10f4680f4777a34d4ada277cec63') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        
+        body {
+            font-family: 'Minecraft', monospace;
+            image-rendering: pixelated;
+            background-image: url('https://p2.itc.cn/q_70/images03/20230529/7c9160cea7de4dde872479179c74b46f.png');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: rgba(0, 0, 0, 0.7);
+            background-blend-mode: overlay;
+        }
+        
+        .pixel-art {
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .version-tab {
+            transition: all 0.2s ease;
+        }
+        
+        .version-tab.active {
+            background-color: #7CFC00;
+            color: #000;
+        }
+        
+        header, footer {
+            background-color: rgba(30, 30, 30, 0.9);
+            backdrop-filter: blur(4px);
+        }
+        
+        .minecraft-text-shadow {
+            text-shadow: 2px 2px 0 #000;
+        }
+        
+        /* 移动端适配优化 */
+        .mobile-icon {
+            font-size: 2.5rem !important;
+        }
+    </style>
+</head>
+<body class="text-white pixel-cursor">
+    <!-- 页头/导航 -->
+    <header class="pixel-border mb-8">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-minecraft-green pixel-border flex items-center justify-center mr-3 animate-pulse-glow">
+                    <i class="fa-solid fa-cube text-black text-xl"></i>
+                <a href="https://mc.163.com" target="_blank" class="mr-3">
+                    <div class="w-10 h-10 bg-minecraft-green pixel-border flex items-center justify-center animate-pulse-glow">
+                        <img src="https://image2url.com/r2/default/files/1769228860641-5ecdf324-b825-4546-b883-57af8939ba48.png" alt="Minecraft Logo" class="w-8 h-8">
+                    </div>
+                </a> 
+                </div>
+                <h1 class="text-2xl font-bold text-minecraft-green minecraft-text-shadow">下载Minecraft_PE</h1>
+            </div>
+
+            <nav class="hidden md:flex space-x-6">
+                <a href="https://space.bilibili.com/3546636693277438" target="_blank" class="hover:text-minecraft-green transition-colors"><i class="fa-brands fa-bilibili mr-1"></i> 个人空间</a>
+                <a href="https://www.douyin.com/user/MS4wLjABAAAANr9qPx26QqoSkeXNmLx8uhxwcjYo8wg9wDSEvlpe5nE?from_tab_name=main" target="_blank" class="hover:text-minecraft-green transition-colors"><i class="fa-brands fa-tiktok mr-1"></i> 个人空间(Douyin)</a>
+                <a href="#" class="text-minecraft-green font-bold"><i class="fa-solid fa-download mr-1"></i> 下载Minecraft_PE</a>
+                <a href="index.html" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-download mr-1"></i> 下载PC版</a>
+                <a href="readme.html" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-list-check mr-1"></i> 项目介绍</a>
+                <a href="help.html" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-circle-question mr-1"></i> 支持</a>
+            </nav>
+            <button class="md:hidden text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4">
+        <!-- 主视觉区域 -->
+        <section class="mb-16 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-8 md:mb-0">
+                <div class="content-box">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4 text-minecraft-green minecraft-text-shadow">下载我的世界操作系统</h2>
+                    <p class="text-lg mb-6">告别卡顿和崩溃！我们的PE维护系统让您的电脑比苦力怕爆炸后的地面还要平滑！</p>
+                    
+                    <!-- 版本选项卡 -->
+                    <div class="flex flex-wrap mb-6 border-b-2 border-gray-700">
+                        <button class="version-tab active px-4 py-2 pixel-border mr-2 mb-2 animate-pulse-glow"><i class="fa-solid fa-gem mr-1"></i> 最新版 (1.20.1) - 稳如基岩</button>
+                        <button class="version-tab px-4 py-2 pixel-border mr-2 mb-2"><i class="fa-solid fa-flask mr-1"></i> 测试版 (1.21) - 有点冒险</button>
+                        <button class="version-tab px-4 py-2 pixel-border mb-2"><i class="fa-solid fa-clock-rotate-left mr-1"></i> 旧版本 (1.19) - 怀旧经典</button>
+                    </div>
+                    
+                    <!-- 下载按钮 -->
+                    <div class="flex flex-wrap gap-4 mb-4">
+                        <a href="https://pan.quark.cn/s/5a548f9e3210?pwd=KSBV" target="_blank" class="btn-pixel px-6 py-3 flex items-center animate-bounce-glow">
+                            <i class="fa-brands fa-windows mr-2"></i> Windows (主链接)
+                        </a>
+                        <a href="https://docs.qq.com/doc/DZUZGbVVKbkZKdEdu" target="_blank" class="btn-pixel px-6 py-3 flex items-center animate-bounce-glow" style="animation-delay: 0.2s;">
+                            <i class="fa-brands fa-apple mr-2"></i> macOS
+                        </a>
+                    </div>
+
+                   <div class="mt-4 p-4 bg-gray-800/70 pixel-border">
+                        <div class="flex items-center mb-2">
+                            <i class="fa-solid fa-shield-alt text-minecraft-yellow mr-2"></i>
+                            <h3 class="text-lg font-bold text-minecraft-yellow" data-zh="备用下载链接" data-en="Backup Download Link">备用下载链接</h3>
+                        </div>
+                        <p class="text-sm text-gray-300 mb-3" data-zh="如果主链接无法访问，请使用以下备用下载链接：" data-en="If main link is unavailable, use this backup download link:">如果主链接无法访问，请使用以下备用下载链接：</p>
+                        <a href="https://www.123865.com/s/Swq2Td-2wt9A" target="_blank" class="btn-pixel-secondary px-6 py-3 flex items-center w-full justify-center">
+                            <i class="fa-solid fa-download mr-2"></i> <span data-zh="Windows 备用下载" data-en="Windows Backup Download">Windows 备用下载</span>
+                        </a>
+                    </div>
+                    
+                    <p class="mt-4 text-sm text-gray-300">
+                        <i class="fa-solid fa-shield-check mr-1"></i> 已验证 & 安全 | 移除了 Herobrine
+                        <i class="fa-solid fa-clock mr-1 ml-2"></i> 最后更新: 2026年1月29号
+                    </p>
+                </div>
+            </div>
+            
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <div class="w-64 h-64 md:w-80 md:h-80 bg-minecraft-blue pixel-border animate-float">
+                        <div class="absolute inset-4 bg-gray-800 pixel-border flex items-center justify-center">
+                            <div class="w-32 h-32 md:w-48 md:h-48 bg-minecraft-green pixel-border flex items-center justify-center animate-pixel-pulse">
+                                <i class="fa-solid fa-cube text-6xl md:text-8xl text-black"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 bg-yellow-500 pixel-border px-3 py-1 text-black font-bold rotate-3 animate-pulse-glow">
+                        <i class="fa-solid fa-star mr-1"></i> 新发布! 比钻石还闪亮!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 系统要求 -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 text-center text-minecraft-green minecraft-text-shadow">系统要求</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="content-box">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fa-solid fa-check-circle text-minecraft-green mr-2"></i> 最低配置要求
+                    </h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-microchip text-gray-400 mt-1 mr-3"></i>
+                            <span>处理器: Intel Core i3 / AMD Ryzen 3</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-memory text-gray-400 mt-1 mr-3"></i>
+                            <span>内存: 4 GB</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-hard-drive text-gray-400 mt-1 mr-3"></i>
+                            <span>存储空间: 10 GB 可用空间</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-display text-gray-400 mt-1 mr-3"></i>
+                            <span>显卡: Intel HD Graphics 4000 / AMD Radeon R5</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-brands fa-windows text-gray-400 mt-1 mr-3"></i>
+                            <span>操作系统: Windows 10 / macOS 11</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fa-solid fa-rocket text-minecraft-green mr-2"></i> 推荐配置要求
+                    </h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-microchip text-gray-400 mt-1 mr-3"></i>
+                            <span>处理器: Intel Core i5 / AMD Ryzen 5</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-memory text-gray-400 mt-1 mr-3"></i>
+                            <span>内存: 8 GB</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-hard-drive text-gray-400 mt-1 mr-3"></i>
+                            <span>存储空间: 20 GB SSD</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-display text-gray-400 mt-1 mr-3"></i>
+                            <span>显卡: NVIDIA GTX 1050 / AMD RX 560</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-wifi text-gray-400 mt-1 mr-3"></i>
+                            <span>网络: 宽带连接</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 移动版特性 -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-center text-minecraft-green minecraft-text-shadow">移动版专属特性</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="feature-card">
+                    <div class="w-12 h-12 bg-minecraft-green pixel-border flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-wifi text-black text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">可使用WIFI</h3>
+                    <p>与PC一个样，鼠标点点，便可食用WIFI！</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="w-12 h-12 bg-minecraft-green pixel-border flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-hand-pointer text-black text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">触控优化</h3>
+                    <p>专为触摸屏设计的操作界面，支持自定义按键布局，比手柄还顺手！</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="w-12 h-12 bg-minecraft-green pixel-border flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-download text-black text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">轻量安装包</h3>
+                    <p>优化的安装包大小，下载速度比矿车还快，节省你的流量和存储空间！</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="w-12 h-12 bg-minecraft-green pixel-border flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-gears text-black text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">驱动安装</h3>
+                    <p>多种驱动选项，即便是垃圾也能装上，比附魔弓还精准的性能控制！</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="w-12 h-12 bg-minecraft-green pixel-border flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-cloud text-black text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">云存档同步（指系统备份）</h3>
+                    <p>可以通过ghost工具备份存档以及系统为GHO镜像，换设备也只需要重新安装原来的系统就行了！根本不怕丢失进度，比末影箱还安全！</p>
+                </div>
+                
+                
+            </div>
+        </section>
+
+        <!-- 截图展示 -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-center text-minecraft-green minecraft-text-shadow">截图展示</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                <div class="pixel-border overflow-hidden hover:scale-[1.01] transition-transform duration-300">
+                    <img src="https://image2url.com/r2/default/files/1769780565614-17756e80-bcba-489a-abb4-0c1851ba1974.png" 
+                         alt="我的世界PE" 
+                         class="w-full h-auto pixel-art">
+                </div>
+               
+            </div>
+            <p class="text-center text-gray-300 mt-4"><i class="fa-solid fa-image mr-1"></i> Minecraft_PE展示 - 比下界传送门还炫酷的移动体验！</p>
+        </section>
+
+        <!-- 行动号召 -->
+        <section class="text-center mb-16">
+            <div class="content-box inline-block">
+                <h2 class="text-3xl font-bold mb-6 text-minecraft-green minecraft-text-shadow">随时随地开始方块冒险!</h2>
+                <p class="text-lg mb-8 max-w-2xl mx-auto">PE系统不仅能体验安装完整版我的世界操作系统，而且还能，没有束缚，想玩就玩，比鞘翅还自由！</p>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <a href="https://pan.quark.cn/s/5a548f9e3210?pwd=KSBV" target="_blank" class="btn-pixel px-8 py-4 text-xl inline-flex items-center animate-pulse-glow">
+                        <i class="fa-brands fa-android mr-2"></i> Windows下载- 免费！
+                    </a>
+                    <a href="ramos.html" target="_blank" class="btn-pixel-secondary px-8 py-4 text-xl inline-flex items-center">
+                        <i class="fa-solid fa-download mr-1"></i> 前往RAMOS专区！！
+                    </a>
+                </div>
+                <p class="mt-4 text-sm text-gray-300"><i class="fa-solid fa-face-smile-wink mr-1"></i> 不用担心，移动版也没有藏着苦力怕！</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pixel-border">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center mb-3">
+                        <div class="w-8 h-8 bg-minecraft-green pixel-border flex items-center justify-center mr-2">
+                            <i class="fa-solid fa-mobile-screen-button text-black"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-minecraft-green minecraft-text-shadow">我的世界 PE 版</h3>
+                    </div>
+                    <p class="text-sm text-gray-400 max-w-xs">
+                        为移动设备打造的我的世界体验！比附魔钻石镐还好用！
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="font-bold mb-3 text-minecraft-green minecraft-text-shadow"><i class="fa-solid fa-link mr-1"></i> 链接</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="https://space.bilibili.com/3546636693277438" class="hover:text-minecraft-green transition-colors"><i class="fa-brands fa-bilibili mr-1"></i> 个人空间</a></li>
+                            <li><a href="mcpe.html" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-download mr-1"></i> 下载PE版</a></li>
+                            <li><a href="index.html" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-download mr-1"></i> 下载PC版</a></li>
+                            <li><a href="readme.html" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-list-check mr-1"></i> 项目介绍</a></li>
+                            <li><a href="help.html" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-circle-question mr-1"></i> 支持</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold mb-3 text-minecraft-green minecraft-text-shadow"><i class="fa-solid fa-life-ring mr-1"></i> 支持</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-circle-info mr-1"></i> 帮助中心</a></li>
+                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-comments mr-1"></i> 社区论坛</a></li>
+                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-envelope mr-1"></i> 联系我们</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold mb-3 text-minecraft-green minecraft-text-shadow"><i class="fa-solid fa-scale-balanced mr-1"></i> 法律</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="Readme.html" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-shield mr-1"></i> 隐私政策</a></li>
+                            <li><a href="Readme.html" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-file-contract mr-1"></i> 使用条款</a></li>
+                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-copyright mr-1"></i> 版权信息</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-sm text-gray-400">
+                <p><i class="fa-solid fa-triangle-exclamation mr-1"></i> 我的世界PE版是一个非官方的社区项目，与Mojang Studios没有关联。</p>
+                <p class="mt-2"><i class="fa-solid fa-trademark mr-1"></i> Minecraft是Mojang Studios的商标。本网站不隶属于Mojang Studios。</p>
+                <p class="mt-2"><i class="fa-solid fa-battery-quarter mr-1"></i> 警告：使用PE系统前需要有一定的基础，否则装的系统进去后也只是蓝屏(现在是黑频)一个！</p>
+            </div>
+            
+            <!-- 退回旧版UI选项 -->
+            <div class="mt-6 text-center">
+                <a href="indexold.html" class="inline-flex items-center text-gray-400 hover:text-minecraft-green transition-colors">
+                    <i class="fa-solid fa-clock-rotate-left mr-2"></i>
+                    <span>退回旧版UI</span>
+                </a>
+                <span class="mx-2">|</span>
+                <a href="index.html" class="inline-flex items-center text-gray-400 hover:text-minecraft-green transition-colors">
+                    <i class="fa-solid fa-desktop mr-2"></i>
+                    <span>返回PC版下载页</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 版本选项卡切换
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.version-tab');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // 移除所有选项卡的active类
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    // 添加active类到当前选项卡
+                    this.classList.add('active');
+                });
+            });
+            
+            // 滚动触发动画
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, observerOptions);
+            
+            // 观察所有需要动画的元素
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // 页面加载完成后立即显示首屏元素
+            setTimeout(() => {
+                document.querySelector('.content-box')?.classList.add('show');
+            }, 300);
+        });
+    </script>
+</body>
+</html>

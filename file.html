@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">  <!-- 确保中文不乱码 -->
+    <title>我的世界操作系统 - 目录列表</title>
+    <style>
+        /* 全局重置与基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* 字体分层：MC字体（英文）+ 中文像素字体 + 系统兜底 */
+            font-family: "Minecraft", "ZXSaiXingKai", "SimHei", "Microsoft YaHei", monospace;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            /* 替换为指定线上背景图，添加适配样式 */
+            background-image: url("https://p2.itc.cn/q_70/images03/20230529/7c9160cea7de4dde872479179c74b46f.png");
+            background-size: cover;  /* 背景图自适应铺满屏幕 */
+            background-position: center;  /* 背景图居中显示 */
+            background-repeat: no-repeat;  /* 禁止背景图重复 */
+            background-attachment: fixed;  /* 滚动时背景固定 */
+            color: #ffffff;
+            padding: 20px;
+            /* 增加背景遮罩，让文字更清晰 */
+            background-blend-mode: overlay;
+        }
+
+        /* 标题样式 - MC像素化标题栏 */
+        h1 {
+            background: rgba(44, 44, 44, 0.9);  /* 半透明背景，增强可读性 */
+            border: 4px solid #7f7f7f;
+            border-bottom-color: #555555;
+            border-right-color: #555555;
+            padding: 12px 16px;
+            text-align: center;
+            font-size: 24px;
+            text-shadow: 2px 2px 0 #000;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            color: #f8f8f8;
+            backdrop-filter: blur(2px);  /* 轻微模糊，提升视觉效果 */
+        }
+
+        /* 表格样式 - MC风格表格 */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background: rgba(34, 34, 34, 0.9);  /* 半透明表格背景 */
+            border: 4px solid #7f7f7f;
+            border-bottom-color: #555555;
+            border-right-color: #555555;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);  /* 增强阴影，突出表格 */
+            backdrop-filter: blur(2px);
+        }
+
+        th {
+            background: rgba(74, 74, 74, 0.95);
+            border: 2px solid #7f7f7f;
+            padding: 10px;
+            font-size: 18px;
+            text-shadow: 1px 1px 0 #000;
+            color: #fff;
+        }
+
+        td {
+            border: 2px solid #7f7f7f;
+            padding: 8px;
+            font-size: 16px;
+            color: #f0f0f0;
+            background: rgba(51, 51, 51, 0.95);
+        }
+
+        /* 链接样式 - MC按钮风格 */
+        a {
+            color: #88aaff;
+            text-decoration: none;
+            text-shadow: 1px 1px 0 #000;
+            padding: 4px 8px;
+            display: inline-block;
+            border: 2px solid #7f7f7f;
+            background-color: rgba(68, 68, 68, 0.9);
+            transition: all 0.2s ease;
+        }
+
+        a:hover {
+            background-color: rgba(85, 85, 85, 0.95);
+            border-color: #999999;
+            color: #aaccff;
+            transform: scale(1.02);
+        }
+
+        a[download], a[target="_blank"] {
+            color: #8aff88;
+        }
+
+        a[download]:hover, a[target="_blank"]:hover {
+            color: #aaffaa;
+        }
+
+        /* 统计信息栏 */
+        .stats {
+            border: 4px solid #7f7f7f;
+            border-bottom-color: #555555;
+            border-right-color: #555555;
+            padding: 10px;
+            margin-top: 20px;
+            background: rgba(44, 44, 44, 0.9);
+            color: #f8f8f8;
+            font-size: 16px;
+            text-shadow: 1px 1px 0 #000;
+            backdrop-filter: blur(2px);
+        }
+
+        /* 适配MC像素字体（中文适配版） */
+        @font-face {
+            font-family: "Minecraft";
+            src: url("ae.ttf") format("truetype");
+            unicode-range: U+0020-007F; /* 仅处理英文和符号 */
+        }
+        
+        /* 中文像素字体（备用） */
+        @font-face {
+            font-family: "ZXSaiXingKai";
+            src: local("ZXSaiXingKai"), 
+                 url("ZXSaiXingKai.ttf") format("truetype");
+            unicode-range: U+4E00-9FFF; /* 仅处理中文字符 */
+        }
+
+        /* 文本对齐优化 */
+        .text-right {
+            text-align: right;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* 响应式适配：小屏幕时表格自适应 */
+        @media (max-width: 768px) {
+            table {
+                font-size: 14px;
+            }
+            th {
+                padding: 8px;
+                font-size: 16px;
+            }
+            td {
+                padding: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>目录列表 (17.92 MB)</h1>
+    
+    <table>
+        <tr>
+            <<th>文件名</</th>
+            <<th style="width: 80px;">大小</</th>
+        </tr>
+        
+        <tr>
+            <td>
+                <a href="file.html">刷新目录列表</a>
+            </td>
+            <td class="text-right">1.5 KB</td>
+        </tr>
+        <tr>
+            <td>
+                <a href="index.html">我的世界操作系统官网</a>
+            </td>
+            <td class="text-right">2.1 KB</td>
+        </tr>
+        <tr>
+            <td>
+                <a href="indexold.html">我的世界操作系统旧版UI</a>
+            </td>
+            <td class="text-right">1.8 KB</td>
+        </tr>
+        <tr>
+            <td>
+                <a href="help.html">帮助页面</a>
+            </td>
+            <td class="text-right">3.2 KB</td>
+        </tr>
+        <tr>
+            <td>
+                <a href="Readme.html">项目介绍</a>
+            </td>
+            <td class="text-right">0.5 KB</td>
+        </tr>
+        <tr>
+            <td>
+                <a href="ae.ttf" download>我的世界字体</a>
+            </td>
+            <td class="text-right">124.5 KB</td>
+        </tr>
+        <tr>
+            <td>
+                <a href="Minecraft10pic.png" target="_blank">Minecraft10pic.png</a>
+            </td>
+            <td class="text-right">17.78 MB</td>
+        </tr>
+    </table>
+    
+    <div class="stats">
+        共 10 个文件，总计 17.92 MB
+    </div>
+</body>
+</html>

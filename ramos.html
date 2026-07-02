@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的世界内存操作系统 - Minecraft RAMOS</title>
+    <link rel="icon" type="image/x-icon" href="https://mc.163.com/favicon.ico">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 预加载核心资源，保证加载速度 -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/minecraft-font@1.0.0/fonts/minecraft.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://p2.itc.cn/q_70/images03/20230529/7c9160cea7de4dde872479179c74b46f.png" as="image">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        minecraft: {
+                            green: '#7CFC00',
+                            darkgreen: '#228B22',
+                            brown: '#8B4513',
+                            sand: '#F4A460',
+                            stone: '#A9A9A9',
+                            dirt: '#CD853F',
+                            wood: '#DEB887',
+                            blue: '#1E90FF',
+                            red: '#FF6347',
+                            yellow: '#FFD700'
+                        }
+                    },
+                    fontFamily: {
+                        minecraft: ['Minecraft', 'Courier New', 'monospace']
+                    },
+                    animation: {
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+                        'bounce-glow': 'bounce-glow 2s ease-in-out infinite',
+                        'pixel-pulse': 'pixel-pulse 1.5s ease-in-out infinite',
+                        'float': 'float 3s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        'pulse-glow': {
+                            '0%, 100%': { boxShadow: '0 0 5px rgba(124, 252, 0, 0.5)' },
+                            '50%': { boxShadow: '0 0 20px rgba(124, 252, 0, 0.8), 0 0 30px rgba(124, 252, 0, 0.6)' }
+                        },
+                        'bounce-glow': {
+                            '0%, 100%': { transform: 'translateY(0)', boxShadow: '0 0 5px rgba(124, 252, 0, 0.5)' },
+                            '50%': { transform: 'translateY(-10px)', boxShadow: '0 0 20px rgba(124, 252, 0, 0.8), 0 0 30px rgba(124, 252, 0, 0.6)' }
+                        },
+                        'pixel-pulse': {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.05)' }
+                        },
+                        'float': {
+                            '0%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                            '100%': { transform: 'translateY(0px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .pixel-border {
+                border-width: 4px;
+                border-style: solid;
+                border-color: #fff #666 #666 #fff;
+            }
+            .pixel-border-reverse {
+                border-width: 4px;
+                border-style: solid;
+                border-color: #666 #fff #fff #666;
+            }
+            .btn-pixel {
+                @apply pixel-border bg-minecraft-green hover:bg-minecraft-darkgreen text-black font-bold transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg;
+            }
+            .feature-card {
+                @apply bg-gray-800/90 pixel-border p-6 hover:scale-105 transition-transform duration-300;
+            }
+            .pixel-cursor {
+                cursor: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgBAMAAACBVGfHAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAnUExURQAAAA4/NgglIKT98CvHrDPryxVjVR6Kd2hOHkk2FSgeC4lnJ////z+CzEgAAAABdFJOUwBA5thmAAAAAWJLR0QMgbNRYwAAAAd0SU1FB+kLBw0aAzZk0XAAAABrSURBVCjPnc9REYAgEATQq7AVtgIVrHAVqEAFKlCBCpYTUUcBAcf7uI83ezezAkCKaYDGYAZLKQ18imgd0X8RRa7Rg1Ng+5DEKR2kD0msG4Pw+fINCNCHARCkxDUMgPuO/u5bw+V2CsdpARs21yTtSf+dVAAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNS0xMS0wN1QxMzoyNjowMStwMDowMCLQnJkAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjUtMTEtMDdUMTM6MjY6MDErMDA6MDDlL2cXAAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI1LTExLTA3VDEzOjI2OjAxKzAwOjAwb5fL1wAAAABJRU5ErkJggg=='), auto;
+            }
+            .content-box {
+                @apply bg-gray-900/80 pixel-border p-8 backdrop-blur-sm;
+            }
+            .faq-card {
+                @apply bg-gray-800/90 pixel-border mb-4 overflow-hidden;
+            }
+            .faq-question {
+                @apply bg-minecraft-green/10 px-6 py-4 cursor-pointer flex justify-between items-center font-bold hover:bg-minecraft-green/20 transition-colors;
+            }
+            .faq-answer {
+                @apply px-6 py-4 bg-gray-900/80 border-t-2 border-gray-700;
+            }
+            .input-pixel {
+                @apply w-full bg-gray-800 border-2 border-gray-700 px-4 py-3 focus:outline-none focus:border-minecraft-green transition-colors;
+            }
+            .minecraft-text-shadow {
+                @apply text-minecraft-green !important;
+                text-shadow: 2px 2px 0 #000 !important;
+                font-size: inherit !important;
+            }
+        }
+    </style>
+
+    <style>
+        /* 全局基础样式 - 1:1还原原版 */
+        * {
+            box-sizing: border-box !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            line-height: 1.6 !important;
+        }
+
+        /* Minecraft字体 - 确保渲染一致 */
+        @font-face {
+            font-family: 'Minecraft';
+            src: url('https://cdn.jsdelivr.net/npm/minecraft-font@1.0.0/fonts/minecraft.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+            font-size: 16px !important;
+        }
+
+        /* FontAwesome图标样式隔离 */
+        .fa, .fas, .fab, .fa-solid, .fa-brands {
+            font-family: 'Font Awesome 6 Free' !important;
+            font-weight: 900 !important;
+            color: inherit !important;
+            font-size: inherit !important;
+        }
+
+        /* 页面主体样式 - 还原原版背景和基础样式 */
+        body {
+            image-rendering: pixelated;
+            background-image: url('https://p2.itc.cn/q_70/images03/20230529/7c9160cea7de4dde872479179c74b46f.png');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: rgba(0, 0, 0, 0.7);
+            background-blend-mode: overlay;
+            font-family: 'Minecraft', 'Courier New', monospace !important;
+            color: #fff !important;
+            font-size: 16px !important;
+        }
+
+        /* 容器尺寸 - 还原原版宽度和间距 */
+        .container {
+            max-width: 1400px !important;
+            margin: 0 auto !important;
+            padding: 0 2rem !important;
+        }
+
+        /* 标题尺寸 - 1:1还原原版字号 */
+        h1 { font-size: 2.5rem !important; }
+        h2 { font-size: 3rem !important; }
+        h3 { font-size: 1.8rem !important; }
+        h4 { font-size: 1.3rem !important; }
+        p { font-size: 1.1rem !important; }
+        a, span, li, input, textarea, button { font-size: 1rem !important; }
+
+        /* FAQ展开动画 - 保留原版交互 */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease, opacity 0.4s ease;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            opacity: 0;
+        }
+        .faq-answer.active {
+            max-height: 2000px;
+            opacity: 1;
+            padding-top: 1.5rem !important;
+            padding-bottom: 1.5rem !important;
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+            font-size: 1.2rem !important;
+        }
+        .faq-icon.active {
+            transform: rotate(180deg);
+        }
+
+        /* 间距还原 - 保证模块布局和原版一致 */
+        section { margin-bottom: 4rem !important; }
+        .feature-card { margin-bottom: 1.5rem !important; }
+        .grid { gap: 2rem !important; }
+
+        /* 按钮尺寸 - 还原原版大小 */
+        .btn-pixel { padding: 0.8rem 2rem !important; font-size: 1.2rem !important; }
+        .language-switcher { top: 2rem !important; right: 2rem !important; }
+    </style>
+</head>
+
+<body class="pixel-cursor">
+    <!-- 语言切换按钮 - 保留原版位置和样式 -->
+    <div class="language-switcher absolute top-8 right-8 z-50">
+        <button id="languageToggle" class="btn-pixel px-4 py-2 text-base">
+            <i class="fa-solid fa-globe mr-2"></i> English
+        </button>
+    </div>
+
+    <!-- 头部导航 - 完整保留原版所有元素 -->
+    <header class="pixel-border mb-12 bg-gray-900/90 backdrop-blur-sm">
+        <div class="container mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-12 h-12 bg-minecraft-green pixel-border flex items-center justify-center mr-4 animate-pulse-glow">
+                    <i class="fa-solid fa-memory text-black text-2xl"></i>
+                </div>
+                <h1 class="text-3xl font-bold minecraft-text-shadow" data-zh="我的世界内存操作系统" data-en="Minecraft RAMOS">我的世界内存操作系统</h1>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#download" class="minecraft-text-shadow font-bold text-lg"><i class="fa-solid fa-download mr-2"></i> <span data-zh="立即下载" data-en="Download Now">立即下载</span></a>
+                <a href="#features" class="hover:text-minecraft-green transition-colors text-lg"><i class="fa-solid fa-star mr-2"></i> <span data-zh="核心特性" data-en="Core Features">核心特性</span></a>
+                <a href="#faq" class="hover:text-minecraft-green transition-colors text-lg"><i class="fa-solid fa-question mr-2"></i> <span data-zh="常见问题" data-en="FAQ">常见问题</span></a>
+                <a href="#contact" class="hover:text-minecraft-green transition-colors text-lg"><i class="fa-solid fa-headset mr-2"></i> <span data-zh="联系我们" data-en="Contact Us">联系我们</span></a>
+            </nav>
+            <button class="md:hidden text-3xl text-white">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6">
+        <!-- 英雄区 - 完整保留原版所有内容 -->
+        <section class="mb-20 flex flex-col items-center">
+            <div class="content-box w-full max-w-5xl">
+                <h2 class="text-5xl md:text-6xl font-bold mb-8 minecraft-text-shadow text-center" data-zh="我的世界内存操作系统" data-en="Minecraft RAMOS">我的世界内存操作系统</h2>
+                <p class="text-xl mb-12 text-center" data-zh="把Minecraft装进内存，体验飞一般的运行速度！就像拥有速度X10的附魔靴子！" data-en="Load Minecraft into RAM for lightning-fast performance! Like wearing boots with Speed X10 enchantment!">把Minecraft装进内存，体验飞一般的运行速度！就像拥有速度X10的附魔靴子！</p>
+                
+                <div class="flex justify-center mb-12">
+                    <div class="w-40 h-40 bg-minecraft-blue pixel-border animate-float flex items-center justify-center">
+                        <div class="w-28 h-28 bg-minecraft-green pixel-border flex items-center justify-center animate-pixel-pulse">
+                            <i class="fa-solid fa-memory text-6xl text-black"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center" id="download">
+                    <a href="#" class="btn-pixel px-12 py-4 text-2xl animate-pulse-glow">
+                        <i class="fa-solid fa-download mr-3"></i> <span data-zh="下载RAMOS安装包" data-en="Download RAMOS Installer">下载RAMOS安装包</span>
+                    </a>
+                    <p class="mt-6 text-minecraft-yellow text-base" data-zh="支持Windows 10/11 | 最低8GB内存 | 推荐16GB以上" data-en="Supports Windows 10/11 | Min 8GB RAM | 16GB+ Recommended">支持Windows 10/11 | 最低8GB内存 | 推荐16GB以上</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 核心特性 - 完整保留6个特性卡片，无删减 -->
+        <section class="mb-20 max-w-6xl mx-auto" id="features">
+            <h2 class="text-4xl font-bold mb-12 text-center minecraft-text-shadow" data-zh="核心特性" data-en="Core Features">核心特性</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="feature-card">
+                    <div class="w-16 h-16 bg-minecraft-green pixel-border flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-bolt text-black text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 minecraft-text-shadow" data-zh="极速加载" data-en="Blazing Fast Loading">极速加载</h3>
+                    <p class="text-gray-300 text-lg" data-zh="游戏启动时间减少90%，从点击启动到进入游戏只需3秒，比末影珍珠传送还快！" data-en="90% faster game startup - enter the game in 3 seconds, faster than an ender pearl teleport!">游戏启动时间减少90%，从点击启动到进入游戏只需3秒，比末影珍珠传送还快！</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="w-16 h-16 bg-minecraft-yellow pixel-border flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-hdd text-black text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 minecraft-text-shadow" data-zh="零磁盘读写" data-en="Zero Disk I/O">零磁盘读写</h3>
+                    <p class="text-gray-300 text-lg" data-zh="所有游戏资源运行在内存中，告别机械硬盘卡顿，就像在超平坦世界奔跑无阻碍！" data-en="All game resources run in RAM - no more HDD lag, like running in a superflat world!">所有游戏资源运行在内存中，告别机械硬盘卡顿，就像在超平坦世界奔跑无阻碍！</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="w-16 h-16 bg-minecraft-blue pixel-border flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-shield-halved text-black text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 minecraft-text-shadow" data-zh="数据安全" data-en="Data Security">数据安全</h3>
+                    <p class="text-gray-300 text-lg" data-zh="内存运行模式保护游戏文件不被篡改，就像有钻石盔甲保护你的存档安全！" data-en="RAM runtime protects game files from tampering, like diamond armor for your save files!">内存运行模式保护游戏文件不被篡改，就像有钻石盔甲保护你的存档安全！</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="w-16 h-16 bg-minecraft-red pixel-border flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-gears text-black text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 minecraft-text-shadow" data-zh="自动优化" data-en="Auto Optimization">自动优化</h3>
+                    <p class="text-gray-300 text-lg" data-zh="智能分配内存资源，根据游戏场景动态调整，就像智能附魔台自动选择最佳魔咒！" data-en="Intelligent RAM allocation - dynamically adjust based on game scenes, like a smart enchantment table!">智能分配内存资源，根据游戏场景动态调整，就像智能附魔台自动选择最佳魔咒！</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="w-16 h-16 bg-minecraft-brown pixel-border flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-sync text-black text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 minecraft-text-shadow" data-zh="实时备份" data-en="Real-time Backup">实时备份</h3>
+                    <p class="text-gray-300 text-lg" data-zh="自动将存档同步到硬盘，防止意外断电丢失数据，就像设置了重生点一样安心！" data-en="Auto-sync saves to disk - prevent data loss from power failure, like having a spawn point!">自动将存档同步到硬盘，防止意外断电丢失数据，就像设置了重生点一样安心！</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="w-16 h-16 bg-minecraft-stone pixel-border flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-users text-black text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 minecraft-text-shadow" data-zh="多人联机优化" data-en="Multiplayer Optimization">多人联机优化</h3>
+                    <p class="text-gray-300 text-lg" data-zh="专为服务器联机优化，降低延迟，就像在本地局域网和朋友一起玩！" data-en="Optimized for multiplayer servers - reduce latency, like playing on local LAN with friends!">专为服务器联机优化，降低延迟，就像在本地局域网和朋友一起玩！</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 安装步骤 - 完整保留6步教程，无删减 -->
+        <section class="mb-20 max-w-5xl mx-auto">
+            <div class="content-box">
+                <h2 class="text-4xl font-bold mb-8 text-center minecraft-text-shadow" data-zh="安装指南" data-en="Installation Guide">安装指南</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div>
+                        <ol class="space-y-6 list-decimal pl-8">
+                            <li class="flex">
+                                <div class="w-10 h-10 bg-minecraft-green pixel-border flex items-center justify-center mr-4 flex-shrink-0">1</div>
+                                <div>
+                                    <h4 class="font-bold text-minecraft-yellow text-xl" data-zh="准备工作" data-en="Preparation">准备工作</h4>
+                                    <p class="text-gray-300 text-lg" data-zh="确保电脑有8GB以上内存，下载RAMOS安装包和Minecraft原版客户端，就像探险前准备好工具！" data-en="Ensure 8GB+ RAM, download RAMOS installer and vanilla Minecraft client - prepare tools before adventure!">确保电脑有8GB以上内存，下载RAMOS安装包和Minecraft原版客户端，就像探险前准备好工具！</p>
+                                </div>
+                            </li>
+                            <li class="flex">
+                                <div class="w-10 h-10 bg-minecraft-green pixel-border flex items-center justify-center mr-4 flex-shrink-0">2</div>
+                                <div>
+                                    <h4 class="font-bold text-minecraft-yellow text-xl" data-zh="运行安装工具" data-en="Run Installer">运行安装工具</h4>
+                                    <p class="text-gray-300 text-lg" data-zh="以管理员身份启动RAMOS安装器，选择Minecraft安装路径，就像选择挖矿的洞穴！" data-en="Run RAMOS installer as admin, select Minecraft path - choose your mining cave!">以管理员身份启动RAMOS安装器，选择Minecraft安装路径，就像选择挖矿的洞穴！</p>
+                                </div>
+                            </li>
+                            <li class="flex">
+                                <div class="w-10 h-10 bg-minecraft-green pixel-border flex items-center justify-center mr-4 flex-shrink-0">3</div>
+                                <div>
+                                    <h4 class="font-bold text-minecraft-yellow text-xl" data-zh="配置内存大小" data-en="Configure RAM Size">配置内存大小</h4>
+                                    <p class="text-gray-300 text-lg" data-zh="根据电脑配置分配内存（推荐8GB），就像分配背包格子给不同物品！" data-en="Allocate RAM (8GB recommended) - assign inventory slots for different items!">根据电脑配置分配内存（推荐8GB），就像分配背包格子给不同物品！</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                    <div>
+                        <ol class="space-y-6 list-decimal pl-8" start="4">
+                            <li class="flex">
+                                <div class="w-10 h-10 bg-minecraft-green pixel-border flex items-center justify-center mr-4 flex-shrink-0">4</div>
+                                <div>
+                                    <h4 class="font-bold text-minecraft-yellow text-xl" data-zh="开始部署" data-en="Start Deployment">开始部署</h4>
+                                    <p class="text-gray-300 text-lg" data-zh="点击“部署到内存”按钮，等待部署完成（比烧制一组铁矿快一点）！" data-en="Click 'Deploy to RAM' button, wait for completion (faster than smelting iron ore)!">点击“部署到内存”按钮，等待部署完成（比烧制一组铁矿快一点）！</p>
+                                </div>
+                            </li>
+                            <li class="flex">
+                                <div class="w-10 h-10 bg-minecraft-green pixel-border flex items-center justify-center mr-4 flex-shrink-0">5</div>
+                                <div>
+                                    <h4 class="font-bold text-minecraft-yellow text-xl" data-zh="启动游戏" data-en="Launch Game">启动游戏</h4>
+                                    <p class="text-gray-300 text-lg" data-zh="部署完成后点击“启动RAMOS”，体验极速Minecraft！" data-en="Click 'Launch RAMOS' after deployment - experience lightning-fast Minecraft!">部署完成后点击“启动RAMOS”，体验极速Minecraft！</p>
+                                </div>
+                            </li>
+                            <li class="flex">
+                                <div class="w-10 h-10 bg-minecraft-green pixel-border flex items-center justify-center mr-4 flex-shrink-0">6</div>
+                                <div>
+                                    <h4 class="font-bold text-minecraft-yellow text-xl" data-zh="享受游戏" data-en="Enjoy Gaming">享受游戏</h4>
+                                    <p class="text-gray-300 text-lg" data-zh="开始你的内存级极速冒险，记得定期备份存档哦！" data-en="Start your RAM-speed adventure - remember to backup saves regularly!">开始你的内存级极速冒险，记得定期备份存档哦！</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="mt-10 text-center">
+                    <p class="text-minecraft-red text-lg"><i class="fa-solid fa-exclamation-triangle mr-2"></i> <span data-zh="重要提示：部署过程会占用大量内存，建议关闭其他程序！" data-en="Important: Deployment uses lots of RAM - close other programs!">重要提示：部署过程会占用大量内存，建议关闭其他程序！</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 常见问题 - 完整保留5个FAQ，无删减 -->
+        <section class="mb-20 max-w-5xl mx-auto" id="faq">
+            <h2 class="text-4xl font-bold mb-12 text-center minecraft-text-shadow" data-zh="常见问题 (FAQ)" data-en="Frequently Asked Questions (FAQ)">常见问题 (FAQ)</h2>
+            
+            <div class="space-y-6">
+                <div class="faq-card">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-zh="需要多少内存才能运行RAMOS？" data-en="How much RAM is needed for RAMOS?">需要多少内存才能运行RAMOS？</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="mb-4 text-lg text-gray-300" data-zh="基础配置要求：" data-en="Minimum requirements:">基础配置要求：</p>
+                        <ul class="list-disc list-inside space-y-2 ml-4 text-lg text-gray-300">
+                            <li data-zh="最低：8GB 内存（其中6GB分配给RAMOS）" data-en="Minimum: 8GB RAM (6GB allocated to RAMOS)">最低：8GB 内存（其中6GB分配给RAMOS）</li>
+                            <li data-zh="推荐：16GB 内存（其中10GB分配给RAMOS）" data-en="Recommended: 16GB RAM (10GB allocated to RAMOS)">推荐：16GB 内存（其中10GB分配给RAMOS）</li>
+                            <li data-zh="高端：32GB 内存（可同时运行多个实例）" data-en="High-end: 32GB RAM (run multiple instances)">高端：32GB 内存（可同时运行多个实例）</li>
+                        </ul>
+                        <p class="mt-4 text-minecraft-yellow text-lg"><i class="fa-solid fa-lightbulb mr-2"></i> <span data-zh="提示：内存越大，游戏体验越好，就像背包越大能装的东西越多！" data-en="Tip: More RAM = better experience, like a bigger inventory!">提示：内存越大，游戏体验越好，就像背包越大能装的东西越多！</span></p>
+                    </div>
+                </div>
+                
+                <div class="faq-card">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-zh="RAMOS会损伤内存吗？" data-en="Will RAMOS damage my RAM?">RAMOS会损伤内存吗？</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="mb-4 text-lg text-gray-300" data-zh="完全不会！就像正常使用电脑一样，内存的设计就是用来读写数据的：" data-en="Absolutely not! RAM is designed for reading/writing data, just like normal computer use:">完全不会！就像正常使用电脑一样，内存的设计就是用来读写数据的：</p>
+                        <ul class="list-disc list-inside space-y-2 ml-4 text-lg text-gray-300">
+                            <li data-zh="RAMOS采用标准内存访问协议，不会超频或过载" data-en="RAMOS uses standard RAM protocols - no overclocking/overloading">RAMOS采用标准内存访问协议，不会超频或过载</li>
+                            <li data-zh="智能温控系统，防止内存过热" data-en="Smart temperature control - prevent RAM overheating">智能温控系统，防止内存过热</li>
+                            <li data-zh="空闲时自动释放内存资源" data-en="Auto-release RAM resources when idle">空闲时自动释放内存资源</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-card">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-zh="如何备份RAMOS中的存档？" data-en="How to backup saves in RAMOS?">如何备份RAMOS中的存档？</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="mb-4 text-lg text-gray-300" data-zh="备份存档就像制作备份钻石镐一样重要：" data-en="Backing up saves is as important as crafting a backup diamond pickaxe:">备份存档就像制作备份钻石镐一样重要：</p>
+                        <ol class="list-decimal list-inside space-y-2 ml-4 text-lg text-gray-300">
+                            <li data-zh="在RAMOS控制台点击“备份存档”按钮" data-en="Click 'Backup Saves' in RAMOS console">在RAMOS控制台点击“备份存档”按钮</li>
+                            <li data-zh="选择备份路径（建议外置硬盘）" data-en="Select backup path (external HDD recommended)">选择备份路径（建议外置硬盘）</li>
+                            <li data-zh="系统会自动压缩并保存所有存档" data-en="System auto-compresses and saves all game saves">系统会自动压缩并保存所有存档</li>
+                            <li data-zh="也可以开启自动备份（每小时/每天）" data-en="Enable auto-backup (hourly/daily) option">也可以开启自动备份（每小时/每天）</li>
+                        </ol>
+                        <p class="mt-4 text-minecraft-yellow text-lg"><i class="fa-solid fa-lightbulb mr-2"></i> <span data-zh="提示：定期备份可以防止意外丢失，就像把珍贵物品放在箱子里！" data-en="Tip: Regular backups prevent loss, like storing valuables in a chest!">提示：定期备份可以防止意外丢失，就像把珍贵物品放在箱子里！</span></p>
+                    </div>
+                </div>
+                
+                <div class="faq-card">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-zh="RAMOS支持模组和光影吗？" data-en="Does RAMOS support mods and shaders?">RAMOS支持模组和光影吗？</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="mb-4 text-lg text-gray-300" data-zh="当然支持！就像给装备附魔一样简单：" data-en="Absolutely! As easy as enchanting your gear:">当然支持！就像给装备附魔一样简单：</p>
+                        <ul class="list-disc list-inside space-y-2 ml-4 text-lg text-gray-300">
+                            <li data-zh="在部署前将模组放入mods文件夹" data-en="Put mods in mods folder before deployment">在部署前将模组放入mods文件夹</li>
+                            <li data-zh="光影包放入shaderpacks文件夹" data-en="Put shaders in shaderpacks folder">光影包放入shaderpacks文件夹</li>
+                            <li data-zh="RAMOS会自动优化模组加载速度" data-en="RAMOS auto-optimizes mod loading speed">RAMOS会自动优化模组加载速度</li>
+                            <li data-zh="注意：部分大型模组可能需要更多内存" data-en="Note: Large mods may require more RAM allocation">注意：部分大型模组可能需要更多内存</li>
+                        </ul>
+                        <p class="mt-4 text-minecraft-red text-lg"><i class="fa-solid fa-exclamation-triangle mr-2"></i> <span data-zh="警告：不兼容的模组可能导致崩溃，就像用错了合成配方！" data-en="Warning: Incompatible mods may cause crashes, like wrong crafting recipes!">警告：不兼容的模组可能导致崩溃，就像用错了合成配方！</span></p>
+                    </div>
+                </div>
+                
+                <div class="faq-card">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-zh="如何卸载RAMOS？" data-en="How to uninstall RAMOS?">如何卸载RAMOS？</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="mb-4 text-lg text-gray-300" data-zh="卸载过程比拆除方块还简单：" data-en="Uninstallation is simpler than breaking blocks:">卸载过程比拆除方块还简单：</p>
+                        <ol class="list-decimal list-inside space-y-2 ml-4 text-lg text-gray-300">
+                            <li data-zh="关闭所有Minecraft实例" data-en="Close all Minecraft instances">关闭所有Minecraft实例</li>
+                            <li data-zh="运行RAMOS安装器，选择“卸载”选项" data-en="Run RAMOS installer, select 'Uninstall'">运行RAMOS安装器，选择“卸载”选项</li>
+                            <li data-zh="系统会自动清理内存中的游戏文件" data-en="System auto-cleans game files from RAM">系统会自动清理内存中的游戏文件</li>
+                            <li data-zh="选择是否保留存档和配置文件" data-en="Choose to keep/delete saves and configurations">选择是否保留存档和配置文件</li>
+                            <li data-zh="重启电脑完成卸载" data-en="Restart PC to complete uninstallation">重启电脑完成卸载</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系我们 - 完整保留QQ群和邮件反馈模块，无删减 -->
+        <section class="mb-20 max-w-5xl mx-auto" id="contact">
+            <div class="content-box">
+                <h2 class="text-4xl font-bold mb-8 text-center minecraft-text-shadow" data-zh="联系我们" data-en="Contact Us">联系我们</h2>
+                <p class="text-xl mb-12 text-center" data-zh="有问题？加入我们的QQ群，和其他冒险家一起交流！" data-en="Got questions? Join our QQ group to chat with other adventurers!">有问题？加入我们的QQ群，和其他冒险家一起交流！</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <div class="bg-gray-800/90 pixel-border p-8 text-center">
+                        <i class="fa-brands fa-qq text-6xl text-minecraft-green mb-6"></i>
+                        <h3 class="text-2xl font-bold mb-4 minecraft-text-shadow" data-zh="官方QQ群" data-en="Official QQ Group">官方QQ群</h3>
+                        <p class="mb-6 text-lg text-gray-300" data-zh="加入群聊获取最新更新和技术支持！" data-en="Join for latest updates and technical support!">加入群聊获取最新更新和技术支持！</p>
+                        <a href="https://qm.qq.com/q/2CebDBWtBu" class="btn-pixel px-6 py-3 inline-block text-lg">
+                            <i class="fa-brands fa-qq mr-2"></i>
+                            <span data-zh="点击加入群聊" data-en="Click to Join Group">点击加入群聊</span>
+                        </a>
+                    </div>
+                    
+                    <div class="bg-gray-800/90 pixel-border p-8">
+                        <div class="text-center mb-8">
+                            <i class="fa-solid fa-envelope text-6xl text-minecraft-green mb-6"></i>
+                            <h3 class="text-2xl font-bold mb-4 minecraft-text-shadow" data-zh="邮件反馈" data-en="Email Feedback">邮件反馈</h3>
+                            <p class="mb-6 text-lg text-gray-300" data-zh="发送你的问题和建议给我们！" data-en="Send us your questions and suggestions!">发送你的问题和建议给我们！</p>
+                        </div>
+                        
+                        <form id="feedbackForm" class="space-y-6">
+                            <div>
+                                <label for="userEmail" class="block text-base font-bold mb-2 text-minecraft-yellow">
+                                    <i class="fa-solid fa-user mr-2"></i> <span data-zh="你的邮箱" data-en="Your Email">你的邮箱</span>
+                                </label>
+                                <input 
+                                    type="email" 
+                                    id="userEmail" 
+                                    class="input-pixel" 
+                                    placeholder="输入你的邮箱地址，方便我们回复你"
+                                    data-zh-placeholder="输入你的邮箱地址，方便我们回复你"
+                                    data-en-placeholder="Enter your email address so we can reply"
+                                    required
+                                >
+                            </div>
+                            
+                            <div>
+                                <label for="feedbackSubject" class="block text-base font-bold mb-2 text-minecraft-yellow">
+                                    <i class="fa-solid fa-tag mr-2"></i> <span data-zh="问题标题" data-en="Issue Title">问题标题</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="feedbackSubject" 
+                                    class="input-pixel" 
+                                    placeholder="简要描述你的问题（如：部署失败）"
+                                    data-zh-placeholder="简要描述你的问题（如：部署失败）"
+                                    data-en-placeholder="Briefly describe your issue (e.g.: Deployment Failed)"
+                                    required
+                                >
+                            </div>
+                            
+                            <div>
+                                <label for="feedbackMessage" class="block text-base font-bold mb-2 text-minecraft-yellow">
+                                    <i class="fa-solid fa-comment mr-2"></i> <span data-zh="问题详情" data-en="Issue Details">问题详情</span>
+                                </label>
+                                <textarea 
+                                    id="feedbackMessage" 
+                                    class="input-pixel h-40 resize-none" 
+                                    placeholder="详细描述你遇到的问题，就像描述你找到的钻石矿脉一样详细..."
+                                    data-zh-placeholder="详细描述你遇到的问题，就像描述你找到的钻石矿脉一样详细..."
+                                    data-en-placeholder="Describe your issue in detail, like describing a diamond vein you found..."
+                                    required
+                                ></textarea>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="submit" class="btn-pixel px-8 py-3 text-lg">
+                                    <i class="fa-solid fa-paper-plane mr-2"></i> <span data-zh="发送反馈" data-en="Send Feedback">发送反馈</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 下载按钮 - 完整保留原版样式和文案 -->
+        <section class="text-center mb-20">
+            <div class="content-box inline-block p-10">
+                <h2 class="text-4xl font-bold mb-8 minecraft-text-shadow" data-zh="准备好体验极速Minecraft了吗？" data-en="Ready for Lightning-Fast Minecraft?">准备好体验极速Minecraft了吗？</h2>
+                <p class="text-xl mb-10 max-w-3xl mx-auto text-gray-300" data-zh="下载我的世界内存操作系统，开启你的极速方块冒险！" data-en="Download Minecraft RAMOS and start your high-speed block adventure!">下载我的世界内存操作系统，开启你的极速方块冒险！</p>
+                <a href="#" class="btn-pixel px-12 py-5 text-2xl inline-flex items-center animate-pulse-glow">
+                    <i class="fa-solid fa-download mr-3"></i> <span data-zh="立即下载RAMOS" data-en="Download RAMOS Now">立即下载RAMOS</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 - 完整保留原版所有链接和版权信息，无删减 -->
+    <footer class="pixel-border bg-gray-900/90 backdrop-blur-sm">
+        <div class="container mx-auto px-6 py-12">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-10 md:mb-0">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-minecraft-green pixel-border flex items-center justify-center mr-4">
+                            <i class="fa-solid fa-memory text-black text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold minecraft-text-shadow" data-zh="我的世界内存操作系统" data-en="Minecraft RAMOS">我的世界内存操作系统</h3>
+                    </div>
+                    <p class="text-base text-gray-400 max-w-md" data-zh="为真正的矿工和冒险家打造的内存操作系统！比附魔钻石镐还好用！" data-en="RAM OS built for true miners and adventurers! Better than an enchanted diamond pickaxe!">
+                        为真正的矿工和冒险家打造的内存操作系统！比附魔钻石镐还好用！
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-10">
+                    <div>
+                        <h4 class="font-bold mb-6 text-xl minecraft-text-shadow"><i class="fa-solid fa-link mr-2"></i> <span data-zh="快速链接" data-en="Quick Links">快速链接</span></h4>
+                        <ul class="space-y-4 text-lg">
+                            <li><a href="#download" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-download mr-2"></i> <span data-zh="下载RAMOS" data-en="Download RAMOS">下载RAMOS</span></a></li>
+                            <li><a href="#features" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-star mr-2"></i> <span data-zh="核心特性" data-en="Core Features">核心特性</span></a></li>
+                            <li><a href="#faq" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-question mr-2"></i> <span data-zh="常见问题" data-en="FAQ">常见问题</span></a></li>
+                            <li><a href="#contact" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-headset mr-2"></i> <span data-zh="联系我们" data-en="Contact Us">联系我们</span></a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold mb-6 text-xl minecraft-text-shadow"><i class="fa-solid fa-circle-info mr-2"></i> <span data-zh="关于我们" data-en="About Us">关于我们</span></h4>
+                        <ul class="space-y-4 text-lg">
+                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-history mr-2"></i> <span data-zh="更新日志" data-en="Changelog">更新日志</span></a></li>
+                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-file-contract mr-2"></i> <span data-zh="用户协议" data-en="Terms">用户协议</span></a></li>
+                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-shield mr-2"></i> <span data-zh="隐私政策" data-en="Privacy">隐私政策</span></a></li>
+                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-flag mr-2"></i> <span data-zh="举报反馈" data-en="Report">举报反馈</span></a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold mb-6 text-xl minecraft-text-shadow"><i class="fa-solid fa-globe mr-2"></i> <span data-zh="关注我们" data-en="Follow Us">关注我们</span></h4>
+                        <ul class="space-y-4 text-lg">
+                            <li><a href="https://space.bilibili.com/3546636693277438" class="hover:text-minecraft-green transition-colors"><i class="fa-brands fa-bilibili mr-2"></i> <span data-zh="B站空间" data-en="Bilibili">B站空间</span></a></li>
+                            <li><a href="https://www.douyin.com/user/MS4wLjABAAAANr9qPx26QqoSkeXNmLx8uhxwcjYo8wg9wDSEvlpe5nE?from_tab_name=main" class="hover:text-minecraft-green transition-colors"><i class="fa-brands fa-tiktok mr-2"></i> <span data-zh="抖音账号" data-en="Douyin">抖音账号</span></a></li>
+                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-brands fa-qq mr-2"></i> <span data-zh="QQ频道" data-en="QQ Channel">QQ频道</span></a></li>
+                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-envelope mr-2"></i> <span data-zh="官方邮箱" data-en="Email">官方邮箱</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-gray-700 text-center text-base text-gray-500">
+                <p data-zh="© 2025 我的世界内存操作系统 版权所有 | 本软件仅用于学习交流，请勿用于商业用途" data-en="© 2025 Minecraft RAMOS All Rights Reserved | For learning only, not for commercial use">© 2025 我的世界内存操作系统 版权所有 | 本软件仅用于学习交流，请勿用于商业用途</p>
+                <p class="mt-4" data-zh="Minecraft® 是Mojang Studios的注册商标，本项目与Mojang Studios无关" data-en="Minecraft® is a trademark of Mojang Studios. This project is not affiliated with Mojang Studios">Minecraft® 是Mojang Studios的注册商标，本项目与Mojang Studios无关</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 脚本 - 完整保留原版所有交互功能，无删减 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // FAQ切换功能
+            window.toggleFaq = function(element) {
+                const answer = element.nextElementSibling;
+                const icon = element.querySelector('.faq-icon');
+                
+                answer.classList.toggle('active');
+                icon.classList.toggle('active');
+            }
+
+            // 语言切换功能
+            let isChinese = true;
+            const languageToggle = document.getElementById('languageToggle');
+            
+            languageToggle.addEventListener('click', function() {
+                isChinese = !isChinese;
+                
+                this.innerHTML = isChinese 
+                    ? '<i class="fa-solid fa-globe mr-2"></i> English' 
+                    : '<i class="fa-solid fa-globe mr-2"></i> 中文';
+                
+                document.querySelectorAll('[data-zh]').forEach(el => {
+                    if (isChinese) {
+                        el.textContent = el.getAttribute('data-zh');
+                        if (el.hasAttribute('data-zh-placeholder')) {
+                            el.placeholder = el.getAttribute('data-zh-placeholder');
+                        }
+                    } else {
+                        el.textContent = el.getAttribute('data-en');
+                        if (el.hasAttribute('data-en-placeholder')) {
+                            el.placeholder = el.getAttribute('data-en-placeholder');
+                        }
+                    }
+                });
+                
+                document.title = isChinese 
+                    ? '我的世界内存操作系统 - Minecraft RAMOS' 
+                    : 'Minecraft RAMOS - Memory Operating System';
+            });
+
+            // 表单提交处理
+            document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const successMsg = isChinese 
+                    ? '反馈发送成功！我们会尽快回复你，就像找到下界要塞一样快！' 
+                    : 'Feedback sent successfully! We will reply soon, faster than finding a Nether Fortress!';
+                
+                alert(successMsg);
+                this.reset();
+            });
+
+            // 移动端菜单切换
+            document.querySelector('.md\\:hidden').addEventListener('click', function() {
+                const nav = document.querySelector('nav');
+                nav.classList.toggle('hidden');
+                nav.classList.toggle('flex');
+                nav.classList.toggle('flex-col');
+                nav.classList.toggle('absolute');
+                nav.classList.toggle('top-24');
+                nav.classList.toggle('right-6');
+                nav.classList.toggle('bg-gray-900');
+                nav.classList.toggle('pixel-border');
+                nav.classList.toggle('p-6');
+                nav.classList.toggle('space-y-4');
+                nav.classList.toggle('space-x-0');
+            });
+
+            // 字体加载验证
+            if (document.fonts) {
+                document.fonts.ready.then(function() {
+                    console.log('字体加载完成，界面尺寸正常');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

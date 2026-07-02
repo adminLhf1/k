@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网络访问出错</title>
+    <link rel="shortcut icon" href="error.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
+        }
+
+        /* ========== 浅色模式（默认）样式 ========== */
+        :root {
+            --bg-body: #f5f7fa;
+            --bg-card: #fff;
+            --text-primary: #333;
+            --text-code: #2d3748;
+            --text-desc: #718096;
+            --text-footer: #a0aec0;
+            --border-card: linear-gradient(90deg, #0096ff, #66ccff);
+            --btn-primary-bg: #0096ff;
+            --btn-primary-hover: #0086e6;
+            --btn-secondary-bg: #f5f7fa;
+            --btn-secondary-border: #e2e8f0;
+            --btn-secondary-text: #4a5568;
+            --btn-secondary-hover: #edf2f7;
+            --ripple-primary: rgba(255, 255, 255, 0.3);
+            --ripple-secondary: rgba(0, 0, 0, 0.1);
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-primary: 0 2px 8px rgba(0, 150, 255, 0.3);
+        }
+
+        /* ========== 深色模式样式 ========== */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-body: #1a1b26;
+                --bg-card: #242535;
+                --text-primary: #e2e8f0;
+                --text-code: #f8fafc;
+                --text-desc: #a5b4cc;
+                --text-footer: #718096;
+                --border-card: linear-gradient(90deg, #38bdf8, #0ea5e9);
+                --btn-primary-bg: #0ea5e9;
+                --btn-primary-hover: #0284c7;
+                --btn-secondary-bg: #313244;
+                --btn-secondary-border: #444654;
+                --btn-secondary-text: #e2e8f0;
+                --btn-secondary-hover: #37384a;
+                --ripple-primary: rgba(255, 255, 255, 0.2);
+                --ripple-secondary: rgba(255, 255, 255, 0.1);
+                --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.2);
+                --shadow-primary: 0 2px 8px rgba(14, 165, 233, 0.4);
+            }
+        }
+
+        body {
+            background-color: var(--bg-body);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-primary);
+            /* 深色模式下优化滚动条 */
+            scrollbar-color: var(--btn-primary-bg) var(--bg-body);
+        }
+
+        /* 自定义滚动条（深色模式适配） */
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+        body::-webkit-scrollbar-track {
+            background: var(--bg-body);
+        }
+        body::-webkit-scrollbar-thumb {
+            background-color: var(--btn-primary-bg);
+            border-radius: 4px;
+        }
+
+        .error-card {
+            background: var(--bg-card);
+            width: 100%;
+            max-width: 600px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-card);
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .error-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .error-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--border-card);
+        }
+
+        .error-icon {
+            font-size: 64px;
+            color: var(--btn-primary-bg);
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .error-code {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-code);
+            margin-bottom: 10px;
+        }
+
+        .error-desc {
+            font-size: 16px;
+            color: var(--text-desc);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .error-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ========== 核心：水波纹按钮样式 ========== */
+        .action-btn {
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            /* 移除默认选中/高亮样式 */
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            /* 水波纹基础配置 */
+            position: relative;
+            overflow: hidden;
+            /* 按钮基础样式 */
+            transition: background 0.2s ease;
+        }
+
+        /* 主按钮 */
+        .btn-primary {
+            background: var(--btn-primary-bg);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--btn-primary-hover);
+            box-shadow: var(--shadow-primary);
+        }
+
+        /* 次要按钮 */
+        .btn-secondary {
+            background: var(--btn-secondary-bg);
+            color: var(--btn-secondary-text);
+            border: 1px solid var(--btn-secondary-border);
+        }
+        .btn-secondary:hover {
+            background: var(--btn-secondary-hover);
+        }
+
+        /* 水波纹核心：固定从中心扩散 */
+        .action-btn:active::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            /* 适配深色模式的水波纹颜色 */
+            background: var(--ripple-color, var(--ripple-primary));
+            animation: ripple 0.6s ease-out forwards;
+            transform: translate(-50%, -50%) scale(0);
+            pointer-events: none;
+        }
+
+        /* 水波纹颜色变量 */
+        .btn-primary {
+            --ripple-color: var(--ripple-primary);
+        }
+        .btn-secondary {
+            --ripple-color: var(--ripple-secondary);
+        }
+
+        /* 水波纹动画 */
+        @keyframes ripple {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .error-footer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: var(--text-footer);
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 480px) {
+            .error-card {
+                padding: 30px 20px;
+            }
+            .error-icon {
+                font-size: 50px;
+            }
+            .error-code {
+                font-size: 26px;
+            }
+            .action-btn {
+                padding: 8px 20px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="error-card">
+        <div class="error-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <div class="error-code">无法访问此页面</div>
+        <div class="error-desc">
+            UP主可能还没完善功能...<br>
+            你可以去其他页面看一眼。
+        </div>
+        <div class="error-actions">
+            <button class="action-btn btn-secondary" onclick="window.history.back()">返回上一页</button>
+        </div>
+    </div>
+
+    <script>
+        // 可选：监听系统主题变化，实时切换样式
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+            // 主题变化时自动刷新页面（可选，也可以不刷新，样式会自动生效）
+            // window.location.reload();
+        });
+    </script>
+</body>
+</html>

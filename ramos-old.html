@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的世界内存操作系统 - Minecraft RAMOS</title>
+    <link rel="icon" type="image/x-icon" href="https://mc.163.com/favicon.ico">
+    <!-- 仅保留必要资源（减少加载慢） -->
+    <style>
+        /* 重置样式（解决布局变形） */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Minecraft', 'Courier New', monospace !important;
+            color: #fff;
+        }
+
+        /* 强制Minecraft字体（解决颜色重叠） */
+        @font-face {
+            font-family: 'Minecraft';
+            src: url('https://cdn.jsdelivr.net/npm/minecraft-font@1.0.0/fonts/minecraft.woff2') format('woff2');
+            font-display: block;
+        }
+
+        /* 核心样式（简化代码，避免冲突） */
+        body {
+            background: url('https://p2.itc.cn/q_70/images03/20230529/7c9160cea7de4dde872479179c74b46f.png') fixed center/cover;
+            background-color: rgba(0,0,0,0.7);
+            background-blend-mode: overlay;
+            image-rendering: pixelated;
+        }
+
+        /* 像素边框（统一样式） */
+        .pixel-border {
+            border: 4px solid;
+            border-color: #fff #666 #666 #fff;
+        }
+
+        /* 标题样式（强制颜色，解决重叠） */
+        .mc-title {
+            color: #7CFC00 !important;
+            text-shadow: 2px 2px #000;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* 按钮样式 */
+        .btn-pixel {
+            background: #7CFC00;
+            color: #000 !important;
+            border: 4px solid;
+            border-color: #fff #666 #666 #fff;
+            padding: 0.5rem 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* 容器样式（解决布局变形） */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* 头部样式 */
+        header {
+            background: rgba(30,30,30,0.9);
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 4px solid;
+            border-color: #fff #666 #666 #fff;
+        }
+
+        /* 语言切换（简化） */
+        .lang-switch {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- 语言切换（简化） -->
+    <div class="lang-switch">
+        <button class="btn-pixel" id="langBtn">English</button>
+    </div>
+
+    <!-- 头部（简化） -->
+    <header>
+        <div class="container">
+            <h1 class="mc-title">我的世界内存操作系统</h1>
+        </div>
+    </header>
+
+    <!-- 主内容（简化，避免布局冲突） -->
+    <main class="container">
+        <!-- 英雄区 -->
+        <section class="pixel-border bg-gray-900/80 p-6 mb-6">
+            <h2 class="mc-title text-center mb-4">我的世界内存操作系统</h2>
+            <p class="text-center mb-6">把Minecraft装进内存，体验飞一般的运行速度！</p>
+            <div class="text-center">
+                <button class="btn-pixel">下载RAMOS安装包</button>
+            </div>
+        </section>
+
+        <!-- 核心特性（简化） -->
+        <section class="mb-6">
+            <h2 class="mc-title text-center mb-4">核心特性</h2>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                <div class="pixel-border bg-gray-900/80 p-4">
+                    <h3 class="mc-title">极速加载</h3>
+                    <p>启动时间减少90%，3秒进入游戏！</p>
+                </div>
+                <div class="pixel-border bg-gray-900/80 p-4">
+                    <h3 class="mc-title">零磁盘读写</h3>
+                    <p>告别机械硬盘卡顿！</p>
+                </div>
+                <div class="pixel-border bg-gray-900/80 p-4">
+                    <h3 class="mc-title">数据安全</h3>
+                    <p>内存运行保护游戏文件！</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 脚本（仅保留必要功能） -->
+    <script>
+        // 语言切换（简化，避免冲突）
+        const langBtn = document.getElementById('langBtn');
+        let isZh = true;
+        
+        langBtn.addEventListener('click', () => {
+            isZh = !isZh;
+            langBtn.textContent = isZh ? 'English' : '中文';
+            
+            // 切换文本（简化，避免多元素冲突）
+            document.querySelector('h1').textContent = isZh ? '我的世界内存操作系统' : 'Minecraft RAMOS';
+            document.querySelector('h2').textContent = isZh ? '我的世界内存操作系统' : 'Minecraft RAMOS';
+            document.querySelector('p').textContent = isZh ? '把Minecraft装进内存，体验飞一般的运行速度！' : 'Load Minecraft into RAM for lightning-fast speed!';
+            document.querySelector('.btn-pixel').textContent = isZh ? '下载RAMOS安装包' : 'Download RAMOS Installer';
+            
+            // 特性文本
+            const features = document.querySelectorAll('section:nth-child(2) h3, section:nth-child(2) p');
+            if (isZh) {
+                features[0].textContent = '极速加载';
+                features[1].textContent = '启动时间减少90%，3秒进入游戏！';
+                features[2].textContent = '零磁盘读写';
+                features[3].textContent = '告别机械硬盘卡顿！';
+                features[4].textContent = '数据安全';
+                features[5].textContent = '内存运行保护游戏文件！';
+            } else {
+                features[0].textContent = 'Blazing Fast';
+                features[1].textContent = '90% faster startup (3s to game)!';
+                features[2].textContent = 'Zero Disk I/O';
+                features[3].textContent = 'No more HDD lag!';
+                features[4].textContent = 'Data Safe';
+                features[5].textContent = 'RAM runtime protects files!';
+            }
+        });
+    </script>
+</body>
+</html>

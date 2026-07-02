@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>软件下载区</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        /* 定义CSS变量 - 浅色模式默认 */
+        :root {
+            /* 颜色变量 */
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #e9ecef;
+            --text-primary: #212529;
+            --text-secondary: #495057;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --card-border: rgba(200, 200, 200, 0.5);
+            --btn-primary: rgba(66, 133, 244, 0.8);
+            --btn-primary-hover: rgba(66, 133, 244, 0.9);
+            --btn-secondary: rgba(102, 16, 242, 0.8);
+            --btn-secondary-hover: rgba(102, 16, 242, 0.9);
+            --shadow: rgba(0, 0, 0, 0.1);
+            --mica-texture: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAUVBMVEWFhYWDg4N3d3dtbW17e3t1dXWBgYGHh4d5eXlzc3OLi4ubm5uVlZWPj4+NjY19fX2JiYl/f39ra2uRkZGZmZlpaWmXl5dvb29xcXGTk5NnZ2c4zIwLAAAAG3RSTlNAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEPj0XgsAAAFhJREFUeNrcmUsOwyAMRgGBfr//z82jI4YIRf3nP9K29c2wv8oOXov9U2OL8g+9MZJ10LmM0zLgSx8mU8nSv8G98N3p5Kv//8H9zpNwYQJhkAAAAASUVORK5CYII=');
+        }
+
+        /* 深色模式变量 */
+        :root.dark-mode {
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --text-primary: #e9ecef;
+            --text-secondary: #adb5bd;
+            --card-bg: rgba(30, 30, 30, 0.8);
+            --card-border: rgba(80, 80, 80, 0.5);
+            --btn-primary: rgba(80, 158, 255, 0.8);
+            --btn-primary-hover: rgba(80, 158, 255, 0.9);
+            --btn-secondary: rgba(139, 92, 246, 0.8);
+            --btn-secondary-hover: rgba(139, 92, 246, 0.9);
+            --shadow: rgba(0, 0, 0, 0.3);
+            --mica-texture: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAUVBMVEWFhYWDg4N3d3dtbW17e3t1dXWBgYGHh4d5eXlzc3OLi4ubm5uVlZWPj4+NjY19fX2JiYl/f39ra2uRkZGZmZlpaWmXl5dvb29xcXGTk5NnZ2c4zIwLAAAAG3RSTlNAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEPj0XgsAAAFhJREFUeNrcmUsOwyAMRgGBfr//z82jI4YIRf3nP9K29c2wv8oOXov9U2OL8g+9MZJ10LmM0zLgSx8mU8nSv8G98N3p5Kv//8H9zpNwYQJhkAAAAASUVORK5CYII=');
+        }
+
+        /* 页面背景 - 云母效果 */
+        body {
+            background: var(--bg-primary);
+            background-image: var(--mica-texture);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+            /* 防止背景滚动 */
+            background-attachment: fixed;
+        }
+
+        /* 模式切换按钮 */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px var(--shadow);
+            font-size: 1.2rem;
+        }
+
+        /* 容器样式 - 毛玻璃效果 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px var(--shadow);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            overflow: hidden;
+            padding: 1px; /* 修复毛玻璃边缘问题 */
+        }
+
+        /* 头部样式 */
+        .header {
+            padding: 30px;
+            text-align: center;
+            border-bottom: 1px solid var(--card-border);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--btn-primary), var(--btn-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* 下载区样式 */
+        .download-section {
+            padding: 40px 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* 软件卡片样式 - 毛玻璃效果 */
+        .software-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 20px var(--shadow);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .software-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px var(--shadow);
+            border-color: rgba(120, 120, 120, 0.6);
+        }
+
+        .software-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--btn-primary), var(--btn-secondary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .software-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        .software-title {
+            font-size: 1.4rem;
+            text-align: center;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .software-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .software-version {
+            font-size: 0.85rem;
+            color: var(--btn-primary);
+            margin-bottom: 20px;
+            display: block;
+            font-weight: 500;
+        }
+
+        /* 毛玻璃按钮样式 */
+        .btn {
+            position: relative;
+            overflow: hidden;
+            display: block;
+            width: 100%;
+            padding: 12px 0;
+            background: var(--btn-primary);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background: var(--btn-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 次要按钮样式 */
+        .btn-secondary {
+            background: var(--btn-secondary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--btn-secondary-hover);
+        }
+
+        /* 水波纹效果 */
+        .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(6);
+                opacity: 0;
+            }
+        }
+
+        /* 页脚样式 */
+        .footer {
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid var(--card-border);
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .download-section {
+                grid-template-columns: 1fr;
+                padding: 20px 15px;
+            }
+            
+            .software-card {
+                padding: 20px;
+            }
+
+            .theme-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 模式切换按钮 -->
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+
+    <div class="container">
+        <!-- 页面头部 -->
+        <header class="header">
+            <h1>软件下载中心</h1>
+            <p>简洁高效，安全下载各类实用软件</p>
+        </header>
+
+        <!-- 下载区域 -->
+        <main class="download-section">
+            <!-- 软件卡片 1 - 完善后的LightFrame卡片 -->
+            <div class="software-card">
+                <div class="software-icon">
+                    <!-- 使用LightFrame专属图标，你可以替换为自己的图标链接 -->
+                    <img src="https://image2url.com/r2/default/files/1775888296846-f0b5a795-aa76-4ae4-a4b7-f1de10e0b17e.ico" alt="LightFrame图标">
+                </div>
+                <h3 class="software-title">LightFrame</h3>
+                <p class="software-desc">一个模拟MC物品栏的Dock栏工具，轻量简洁，自定义程度高。版本可能不是最新版，如需最新版请手动检查更新。</p>
+                <span class="software-version">版本：1.20.1 最新版</span>
+                <!-- 直接下载链接，添加download属性强制下载 -->
+                <a href="https://down1.vilinko.com/download/lightframe.zip" class="btn" download>下载 Windows 版</a>
+            </div>
+
+            <!-- 软件卡片 2 -->
+            <div class="software-card">
+                <div class="software-icon">🧩</div>
+                <h3 class="software-title">模组管理器</h3>
+                <p class="software-desc">轻松安装、管理和更新各类游戏模组，支持自动兼容检测和备份功能。</p>
+                <span class="software-version">版本：2.8.5 稳定版</span>
+                <a href="#" class="btn">下载 Windows 版</a>
+                <br><br>
+                <a href="#" class="btn btn-secondary">下载 Linux 版</a>
+            </div>
+
+            <!-- 软件卡片 3 -->
+            <div class="software-card">
+		<div class="software-icon">
+                    <img src="https://image2url.com/r2/default/files/1775898920635-6a482902-41c2-4ab4-902b-a29bf1f626ad.png" alt="Xunlei">
+                </div>
+                <h3 class="software-title">迅雷</h3>
+                <p class="software-desc">20 年技术沉淀, 专注更好的速度体验，为您提供更快速、更顺畅的下载体验</p>
+                <span class="software-version">版本：11.0破解版</span>
+                <a href="#" class="btn" download>下载 Windows 版</a>
+                <br><br>
+                <a href="#" class="btn btn-secondary">下载 Windows 版（网盘分享）</a>
+            </div>
+
+            <!-- 软件卡片 4 -->
+            <div class="software-card">
+                <div class="software-icon">
+                    <img src="https://image2url.com/r2/default/files/1775888890660-9a4015af-577e-41b3-829c-a88d2078d3f3.ico" alt="FaceLock">
+                </div>
+                <h3 class="software-title">FaceWinUnlock-Tauri面容解锁</h3>
+                <p class="software-desc">FaceWinUnlock-Tauri 是一款基于 Tauri 框架开发的现代化 Windows 面容识别解锁增强软件。它通过自定义 Credential Provider (DLL) 注入 Windows 登录界面，结合前端 Vue 3 和后端 OpenCV 人脸识别算法，为用户提供类似 Windows Hello 的解锁体验。</p>
+                <span class="software-version">版本：0.3.5 正式版</span>
+                <a href="https://wwbqv.lanzoul.com/b019vlktwf" target="_blank" class="btn" download>下载 Windows 版（官方分享，验证码5969）</a>
+		<br></br>
+		<a href="https://github.com/zs1083339604/FaceWinUnlock-Tauri/releases/download/0.3.5/0.3.5_x64-setup.exe" target="_blank" class="btn" download>下载 Windows 版（官方Github直连）</a>
+            </div>
+
+            <!-- 软件卡片 5 -->
+            <div class="software-card">
+                <div class="software-icon">
+                    <img src="https://image2url.com/r2/default/files/1775887906660-06e81660-db97-4c76-953e-fd4dfc5a7dca.png" alt="资源工具图标">
+                </div>
+                <h3 class="software-title">Chrome++ 147.0.7727.56</h3>
+                <p class="software-desc">全新Chrome++，双击压缩包后解压即可使用。</p>
+                <span class="software-version">版本：147.0.7727.56 正式版</span>
+                <a href="https://share.feijipan.com/s/Ot31PFMO" target="_blank" class="btn" download>下载 Windows 版（网盘分享）</a>
+		<br></br>
+		<a href="https://dl-app.feejii.com/storage/files/2026/04/11/3/5129807453/17758984236941.gz?t=69da16d2&rlimit=20&us=abCJkXBYBx&sign=8682a9f08eb4fa6673d52ad908cbcd0f&download_name=Chrome%20%20_147.0.7727.56_x64_Setup.exe&p=null-12071888-39171385036" target="_blank" class="btn" download>下载 Windows 版（推荐迅雷直连下载）</a>
+
+            </div>
+	    <!-- 软件卡片 6 -->
+            <div class="software-card">
+                <div class="software-icon">
+                    <img src="https://www.image2url.com/r2/default/files/1776475334701-541e17b5-cc40-4757-b131-555a21ddfb35.ico" alt="资源工具图标">
+                </div>
+                <h3 class="software-title">UU远程单文件版</h3>
+                <p class="software-desc">免安装，双击即可运行 与正式版不受影晌</p>
+                <span class="software-version">版本：内测中</span>
+		<a href="https://uuyc.163.com/" target="_blank" class="btn" download>下载 Windows 正式版</a>
+                <br></br>
+		<a href="https://uuyc.163.com/help/green.html" target="_blank" class="btn" download>下载绿色精简版</a>
+
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>© 2026 SYSTEM-WINOS-RE 版权所有 </p>
+        </footer>
+    </div>
+
+    <script>
+        // 1. 主题切换功能
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlRoot = document.documentElement;
+        
+        // 检查本地存储的主题偏好
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            htmlRoot.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        }
+        
+        // 切换主题
+        themeToggle.addEventListener('click', () => {
+            const isDark = htmlRoot.classList.toggle('dark-mode');
+            if (isDark) {
+                themeToggle.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // 2. 水波纹效果（修改：不移除默认行为，保留下载功能）
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                // 只创建水波纹，不阻止默认跳转
+                // 创建水波纹元素
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+
+                // 设置水波纹样式
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                ripple.classList.add('ripple-effect');
+
+                // 清除已存在的水波纹
+                const existing = this.querySelector('.ripple-effect');
+                if (existing) {
+                    existing.remove();
+                }
+
+                // 添加新的水波纹
+                this.appendChild(ripple);
+            });
+        });
+    </script>
+</body>
+</html>

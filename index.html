@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>下载我的世界操作系统</title>
-    <link rel="icon" type="image/x-icon" href="https://mc.163.com/favicon.ico">
+    <title>我的世界操作系统 - 下载</title>
+    <link rel="icon" type="image/x-icon" href="https://image2url.com/r2/default/files/1769170306632-1457eec4-5316-4216-9b59-84d98ddd71f9.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
@@ -90,7 +90,7 @@
     <style>
         @font-face {
             font-family: 'Minecraft';
-            src: local('Minecraft'), url('https://sns-1.s3.api.upyun.com/uploads/899/NssbWFG8_5_Minecraft%20AE%28%E6%94%AF%E6%8C%81%E4%B8%AD%E6%96%87%29.ttf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=b192ecdb953742e2909d976dc6350f3d%2F20251107%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20251107T164112Z&X-Amz-Expires=3599&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%225_Minecraft%2520AE%2528%25E6%2594%25AF%25E6%258C%2581%25E4%25B8%25AD%25E6%2596%2587%2529.ttf%22%3B%20filename%2A%3DUTF-8%27%275_Minecraft%2520AE%2528%25E6%2594%25AF%25E6%258C%2581%25E4%25B8%25AD%25E6%2596%2587%2529.ttf&X-Amz-Signature=f35c3fe3c5458233fff3e1409dc941f4a80bf43c75f245254e9575e72bd881be') format('truetype');
+            src: local('Minecraft'), url('https://download.zoho.com.cn/v1/workdrive/download/yjkvsba4e10f4680f4777a34d4ada277cec63') format('truetype');
             font-weight: 400;
             font-style: normal;
         }
@@ -98,7 +98,7 @@
         body {
             font-family: 'Minecraft', monospace;
             image-rendering: pixelated;
-            background-image: url('https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/d5c0a1e7ea8d44caa2cdbd24fbfdb9ac.jpg~tplv-a9rns2rl98-24:720:720.image?rcl=2025110720190466EFDE7599C501CF72B4&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763122745&x-signature=hPWDCTgPwxZlmB%2FvmQKTk07yASk%3D');
+            background-image: url('https://p2.itc.cn/q_70/images03/20230529/7c9160cea7de4dde872479179c74b46f.png');
             background-size: cover;
             background-attachment: fixed;
             background-position: center;
@@ -140,24 +140,42 @@
         .minecraft-text-shadow {
             text-shadow: 2px 2px 0 #000;
         }
+        
+        .language-switcher {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
     </style>
 </head>
 <body class="text-white pixel-cursor">
-    <!-- 页头/导航 -->
+    <div class="language-switcher">
+        <button id="languageToggle" class="btn-pixel px-3 py-1 text-sm">
+            <i class="fa-solid fa-globe mr-1"></i> English
+        </button>
+    </div>
+
     <header class="pixel-border mb-8">
         <div class="container mx-auto px-4 py-3 flex justify-between items-center">
             <div class="flex items-center">
-                <div class="w-10 h-10 bg-minecraft-green pixel-border flex items-center justify-center mr-3 animate-pulse-glow">
-                    <i class="fa-solid fa-cube text-black text-xl"></i>
-                </div>
-                <h1 class="text-2xl font-bold text-minecraft-green minecraft-text-shadow">我的世界操作系统</h1>
+                <a href="https://mc.163.com" target="_blank" class="mr-3">
+                    <div class="w-10 h-10 bg-minecraft-green pixel-border flex items-center justify-center animate-pulse-glow">
+                        <img src="https://image2url.com/r2/default/files/1769228860641-5ecdf324-b825-4546-b883-57af8939ba48.png" alt="Minecraft Logo" class="w-8 h-8">
+                    </div>
+                </a>
+                <h1 class="text-2xl font-bold text-minecraft-green minecraft-text-shadow" data-zh="我的世界操作系统" data-en="Minecraft OS">我的世界操作系统</h1>
             </div>
             <nav class="hidden md:flex space-x-6">
-                <a href="https://space.bilibili.com/3546636693277438" class="hover:text-minecraft-green transition-colors"><i class="fa-brands fa-bilibili mr-1"></i> 个人空间</a>
-                <a href="#" class="text-minecraft-green font-bold"><i class="fa-solid fa-download mr-1"></i> 下载</a>
-                <a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-list-check mr-1"></i> 功能特性</a>
-                <a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-images mr-1"></i> 截图展示</a>
-                <a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-circle-question mr-1"></i> 支持</a>
+                <a href="https://space.bilibili.com/3546636693277438" target="_blank" class="hover:text-minecraft-green transition-colors"><i class="fa-brands fa-bilibili mr-1"></i> <span data-zh="个人空间" data-en="Personal Space">个人空间</span></a>
+                <a href="https://www.douyin.com/user/MS4wLjABAAAANr9qPx26QqoSkeXNmLx8uhxwcjYo8wg9wDSEvlpe5nE?from_tab_name=main" class="hover:text-minecraft-green transition-colors"><i class="fa-brands fa-tiktok mr-1"></i> <span data-zh="个人空间(Douyin)" data-en="Personal Space(Tiktok)">个人空间(Douyin)</span></a>
+                <a href="mcpe.html" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-download mr-1"></i> <span data-zh="下载Minecraft_PE" data-en="Download Minecraft_PE">下载Minecraft_PE</span></a>
+                <a href="#" class="text-minecraft-green font-bold"><i class="fa-solid fa-download mr-1"></i> <span data-zh="下载" data-en="Download">下载</span></a>
+		<a href="https://mcbroplugin.netlify.app" class="hover:text-minecraft-green transition-colors" target="_blank"><svg t="1774690121502" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4832" width="16" height="16"><path d="M668.995 897.725H499.011v-84.453a71.572 71.572 0 0 0-143.198 0v84.453H185.452a103.262 103.262 0 0 1-102.94-103.101v-169.93h84.184a71.572 71.572 0 1 0 0-143.198H82.621V311.134a102.939 102.939 0 0 1 102.67-102.939h120.13v-27.109a121.694 121.694 0 1 1 243.443 0v27.055h120.131a103.262 103.262 0 0 1 102.94 103.101v120.185h27.216a121.694 121.694 0 0 1 0 243.389h-27.217v120.131a103.262 103.262 0 0 1-102.939 102.778z" fill="#666666" p-id="4833"></path></svg><span data-zh="插件商店" data-en="Plugin Store">插件商店</span></a>
+                <a href="readme.html" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-list-check mr-1"></i> <span data-zh="功能" data-en="Features">功能特性</span></a>
+                <a href="Software/soft.html" class="hover:text-minecraft-green transition-colors"><svg t="1771509030812" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="3288" width="16" height="16"><path d="M0 0h1024v1024H0z" fill="#000000" p-id="3289"></path><path d="M288 96a192 192 0 1 0 0 384H448a32 32 0 0 0 32-32v-160a192 192 0 0 0-192-192zM448 544h-160a192 192 0 1 0 192 192V576a32 32 0 0 0-32-32zM736 96a192 192 0 0 0-192 192V448a32 32 0 0 0 32 32h160a192 192 0 0 0 0-384z" fill="#ffffff" p-id="3290"></path><path d="M736 544H576a32 32 0 0 0-32 32v160a192 192 0 1 0 192-192z" fill="#ffffff" p-id="3291"></path></svg> <span data-zh="软件下载" data-en="Software">软件下载</span></a>
+                <a href="help.html" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-circle-question mr-1"></i> <span data-zh="支持" data-en="Support">支持</span></a>
+                 <a href="#Screenshots" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-images mr-1"></i> <span data-zh="截图展示" data-en="Screenshots">截图展示</span></a>
             </nav>
             <button class="md:hidden text-2xl">
                 <i class="fa-solid fa-bars"></i>
@@ -166,45 +184,41 @@
     </header>
 
     <main class="container mx-auto px-4">
-        <!-- 主视觉区域 -->
         <section class="mb-16 flex flex-col md:flex-row items-center">
             <div class="md:w-1/2 mb-8 md:mb-0">
                 <div class="content-box">
-                    <h2 class="text-4xl md:text-5xl font-bold mb-4 text-minecraft-green minecraft-text-shadow">下载我的世界操作系统</h2>
-                    <p class="text-lg mb-6">告别卡顿和崩溃！我们的方块操作系统让您的电脑比苦力怕爆炸后的地面还要平滑！</p>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4 text-minecraft-green minecraft-text-shadow" data-zh="下载我的世界操作系统" data-en="Download Minecraft OS">下载我的世界操作系统</h2>
+                    <p class="text-lg mb-6" data-zh="告别卡顿和崩溃！我们的方块操作系统让您的电脑比苦力怕爆炸后的地面还要平滑！" data-en="Say goodbye to lag and crashes! Our block operating system makes your computer smoother than the ground after a creeper explosion!">告别卡顿和崩溃！我们的方块操作系统让您的电脑比苦力怕爆炸后的地面还要平滑！</p>
                     
-                    <!-- 版本选项卡 -->
                     <div class="flex flex-wrap mb-6 border-b-2 border-gray-700">
-                        <button class="version-tab active px-4 py-2 pixel-border mr-2 mb-2 animate-pulse-glow"><i class="fa-solid fa-gem mr-1"></i> 最新版 (1.20.1) - 稳如基岩</button>
-                        <button class="version-tab px-4 py-2 pixel-border mr-2 mb-2"><i class="fa-solid fa-flask mr-1"></i> 测试版 (1.21) - 有点冒险</button>
-                        <button class="version-tab px-4 py-2 pixel-border mb-2"><i class="fa-solid fa-clock-rotate-left mr-1"></i> 旧版本 (1.19) - 怀旧经典</button>
+                        <button class="version-tab active px-4 py-2 pixel-border mr-2 mb-2 animate-pulse-glow"><i class="fa-solid fa-gem mr-1"></i> <span data-zh="最新版 (1.20.1) - 稳如基岩" data-en="Latest (1.20.1) - Stable as Bedrock">最新版 (1.20.1) - 稳如基岩</span></button>
+                        <button class="version-tab px-4 py-2 pixel-border mr-2 mb-2"><i class="fa-solid fa-flask mr-1"></i> <span data-zh="测试版 (1.21) - 有点冒险" data-en="Beta (1.21) - A Bit Risky">测试版 (1.21) - 有点冒险</span></button>
+                        <button class="version-tab px-4 py-2 pixel-border mb-2"><i class="fa-solid fa-clock-rotate-left mr-1"></i> <span data-zh="旧版本 (1.19) - 怀旧经典" data-en="Old Version (1.19) - Nostalgic Classic">旧版本 (1.19) - 怀旧经典</span></button>
                     </div>
                     
-                    <!-- 下载按钮 -->
                     <div class="flex flex-wrap gap-4 mb-4">
-                        <a href="https://files.zohopublic.com.cn/public/workdrive-public/download/yjkvsbcaa516d906d42f1a5165035fb6dbb77" target="_blank" class="btn-pixel px-6 py-3 flex items-center animate-bounce-glow">
-                            <i class="fa-brands fa-windows mr-2"></i> Windows (主链接)
+                        <a href="https://www.123865.com/s/Swq2Td-Dce9A" target="_blank" class="btn-pixel px-6 py-3 flex items-center animate-bounce-glow">
+                            <i class="fa-brands fa-windows mr-2"></i> <span data-zh="Windows (主链接)" data-en="Windows (Main Link)">Windows (主链接)</span>
                         </a>
                         <a href="https://docs.qq.com/doc/DU3FpdmVFdGR1V3Zk?u=60e52c08104f4862a4c5adc174109c76&nlc=1" target="_blank" class="btn-pixel px-6 py-3 flex items-center animate-bounce-glow" style="animation-delay: 0.2s;">
-                            <i class="fa-brands fa-apple mr-2"></i> macOS
+                            <i class="fa-brands fa-apple mr-2"></i> <span data-zh="macOS" data-en="macOS">macOS</span>
                         </a>
                     </div>
                     
-                    <!-- 备用下载链接 -->
                     <div class="mt-4 p-4 bg-gray-800/70 pixel-border">
                         <div class="flex items-center mb-2">
                             <i class="fa-solid fa-shield-alt text-minecraft-yellow mr-2"></i>
-                            <h3 class="text-lg font-bold text-minecraft-yellow">备用下载链接</h3>
+                            <h3 class="text-lg font-bold text-minecraft-yellow" data-zh="备用下载链接" data-en="Backup Download Link">备用下载链接</h3>
                         </div>
-                        <p class="text-sm text-gray-300 mb-3">如果主链接无法访问，请使用以下备用下载链接：</p>
-                        <a href="https://www.123865.com/s/Swq2Td-Dce9A" target="_blank" class="btn-pixel-secondary px-6 py-3 flex items-center w-full justify-center">
-                            <i class="fa-solid fa-download mr-2"></i> Windows 备用下载
+                        <p class="text-sm text-gray-300 mb-3" data-zh="如果主链接无法访问，请使用以下备用下载链接：" data-en="If main link is unavailable, use this backup download link:">如果主链接无法访问，请使用以下备用下载链接：</p>
+                        <a href="https://files.zohopublic.com.cn/public/workdrive-public/download/yjkvsbcaa516d906d42f1a5165035fb6dbb77" target="_blank" class="btn-pixel-secondary px-6 py-3 flex items-center w-full justify-center">
+                            <i class="fa-solid fa-download mr-2"></i> <span data-zh="Windows 备用下载" data-en="Windows Backup Download">Windows 备用下载</span>
                         </a>
                     </div>
                     
                     <p class="mt-4 text-sm text-gray-300">
-                        <i class="fa-solid fa-shield-check mr-1"></i> 已验证 & 安全 | 移除了 Herobrine
-                        <i class="fa-solid fa-clock mr-1 ml-2"></i> 最后更新: 2025年10月31日
+                        <i class="fa-solid fa-shield-check mr-1"></i> <span data-zh="已验证 & 安全 | 移除了 Herobrine" data-en="Verified & Secure | Herobrine Removed">已验证 & 安全 | 移除了 Herobrine</span>
+                        <i class="fa-solid fa-clock mr-1 ml-2"></i> <span data-zh="最后更新: 2026年1月10日" data-en="Last Updated: January 10, 2026">最后更新: 2026年1月10日</span>
                     </p>
                 </div>
             </div>
@@ -219,158 +233,154 @@
                         </div>
                     </div>
                     <div class="absolute -bottom-4 -right-4 bg-yellow-500 pixel-border px-3 py-1 text-black font-bold rotate-3 animate-pulse-glow">
-                        <i class="fa-solid fa-star mr-1"></i> 新发布! 比钻石还闪亮!
+                        <i class="fa-solid fa-star mr-1"></i> <span data-zh="新发布! 比钻石还闪亮!" data-en="New Release! Shinier than Diamond!">新发布! 比钻石还闪亮!</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 系统要求 -->
         <section class="mb-16">
-            <h2 class="text-3xl font-bold mb-6 text-center text-minecraft-green minecraft-text-shadow">系统要求</h2>
+            <h2 class="text-3xl font-bold mb-6 text-center text-minecraft-green minecraft-text-shadow" data-zh="系统要求" data-en="System Requirements">系统要求</h2>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="content-box">
                     <h3 class="text-xl font-bold mb-4 flex items-center">
-                        <i class="fa-solid fa-check-circle text-minecraft-green mr-2"></i> 最低配置要求
+                        <i class="fa-solid fa-check-circle text-minecraft-green mr-2"></i> <span data-zh="最低配置要求" data-en="Minimum Requirements">最低配置要求</span>
                     </h3>
                     <ul class="space-y-2">
                         <li class="flex items-start">
                             <i class="fa-solid fa-microchip text-gray-400 mt-1 mr-3"></i>
-                            <span>处理器: Intel Core i3 / AMD Ryzen 3</span>
+                            <span data-zh="处理器: Intel Core i3 / AMD Ryzen 3" data-en="CPU: Intel Core i3 / AMD Ryzen 3">处理器: Intel Core i3 / AMD Ryzen 3</span>
                         </li>
                         <li class="flex items-start">
                             <i class="fa-solid fa-memory text-gray-400 mt-1 mr-3"></i>
-                            <span>内存: 4 GB</span>
+                            <span data-zh="内存: 4 GB" data-en="RAM: 4 GB">内存: 4 GB</span>
                         </li>
                         <li class="flex items-start">
                             <i class="fa-solid fa-hard-drive text-gray-400 mt-1 mr-3"></i>
-                            <span>存储空间: 10 GB 可用空间</span>
+                            <span data-zh="存储空间: 10 GB 可用空间" data-en="Storage: 10 GB Free Space">存储空间: 10 GB 可用空间</span>
                         </li>
                         <li class="flex items-start">
                             <i class="fa-solid fa-display text-gray-400 mt-1 mr-3"></i>
-                            <span>显卡: Intel HD Graphics 4000 / AMD Radeon R5</span>
+                            <span data-zh="显卡: Intel HD Graphics 4000 / AMD Radeon R5" data-en="GPU: Intel HD Graphics 4000 / AMD Radeon R5">显卡: Intel HD Graphics 4000 / AMD Radeon R5</span>
                         </li>
                         <li class="flex items-start">
                             <i class="fa-brands fa-windows text-gray-400 mt-1 mr-3"></i>
-                            <span>操作系统: Windows 10 / macOS 11</span>
+                            <span data-zh="操作系统: Windows 10 / macOS 11" data-en="OS: Windows 10 / macOS 11">操作系统: Windows 10 / macOS 11</span>
                         </li>
                     </ul>
                 </div>
                 
                 <div class="content-box">
                     <h3 class="text-xl font-bold mb-4 flex items-center">
-                        <i class="fa-solid fa-rocket text-minecraft-green mr-2"></i> 推荐配置要求
+                        <i class="fa-solid fa-rocket text-minecraft-green mr-2"></i> <span data-zh="推荐配置要求" data-en="Recommended Requirements">推荐配置要求</span>
                     </h3>
                     <ul class="space-y-2">
                         <li class="flex items-start">
                             <i class="fa-solid fa-microchip text-gray-400 mt-1 mr-3"></i>
-                            <span>处理器: Intel Core i5 / AMD Ryzen 5</span>
+                            <span data-zh="处理器: Intel Core i5 / AMD Ryzen 5" data-en="CPU: Intel Core i5 / AMD Ryzen 5">处理器: Intel Core i5 / AMD Ryzen 5</span>
                         </li>
                         <li class="flex items-start">
                             <i class="fa-solid fa-memory text-gray-400 mt-1 mr-3"></i>
-                            <span>内存: 8 GB</span>
+                            <span data-zh="内存: 8 GB" data-en="RAM: 8 GB">内存: 8 GB</span>
                         </li>
                         <li class="flex items-start">
                             <i class="fa-solid fa-hard-drive text-gray-400 mt-1 mr-3"></i>
-                            <span>存储空间: 20 GB SSD</span>
+                            <span data-zh="存储空间: 20 GB SSD" data-en="Storage: 20 GB SSD">存储空间: 20 GB SSD</span>
                         </li>
                         <li class="flex items-start">
                             <i class="fa-solid fa-display text-gray-400 mt-1 mr-3"></i>
-                            <span>显卡: NVIDIA GTX 1050 / AMD RX 560</span>
+                            <span data-zh="显卡: NVIDIA GTX 1050 / AMD RX 560" data-en="GPU: NVIDIA GTX 1050 / AMD RX 560">显卡: NVIDIA GTX 1050 / AMD RX 560</span>
                         </li>
                         <li class="flex items-start">
                             <i class="fa-solid fa-wifi text-gray-400 mt-1 mr-3"></i>
-                            <span>网络: 宽带连接</span>
+                            <span data-zh="网络: 宽带连接" data-en="Network: Broadband Connection">网络: 宽带连接</span>
                         </li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- 功能特性 -->
         <section class="mb-16">
-            <h2 class="text-3xl font-bold mb-8 text-center text-minecraft-green minecraft-text-shadow">为什么选择我的世界操作系统?</h2>
+            <h2 class="text-3xl font-bold mb-8 text-center text-minecraft-green minecraft-text-shadow" data-zh="为什么选择我的世界操作系统?" data-en="Why Choose Minecraft OS?">为什么选择我的世界操作系统?</h2>
             
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div class="feature-card">
                     <div class="w-12 h-12 bg-minecraft-green pixel-border flex items-center justify-center mb-3">
                         <i class="fa-solid fa-bolt text-black text-xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">闪电般的速度</h3>
-                    <p>加载速度比被骷髅射中的箭还快！告别卡顿，享受比创造模式飞行还流畅的体验。</p>
+                    <h3 class="text-xl font-bold mb-2" data-zh="闪电般的速度" data-en="Lightning Fast Speed">闪电般的速度</h3>
+                    <p data-zh="加载速度比被骷髅射中的箭还快！告别卡顿，享受比创造模式飞行还流畅的体验。" data-en="Loads faster than an arrow shot by a skeleton! Say goodbye to lag, enjoy smoother than creative mode flying.">加载速度比被骷髅射中的箭还快！告别卡顿，享受比创造模式飞行还流畅的体验。</p>
                 </div>
                 
                 <div class="feature-card">
                     <div class="w-12 h-12 bg-minecraft-green pixel-border flex items-center justify-center mb-3">
                         <i class="fa-solid fa-cubes text-black text-xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">内置神奇工具</h3>
-                    <p>自带模组管理器、资源包组织器，还有一键备份功能——比附魔台还神奇！</p>
+                    <h3 class="text-xl font-bold mb-2" data-zh="内置神奇工具" data-en="Built-in Magic Tools">内置神奇工具</h3>
+                    <p data-zh="自带模组管理器、资源包组织器，还有一键备份功能——比附魔台还神奇！" data-en="Built-in mod manager, resource pack organizer, and one-click backup—more magical than an enchanting table!">自带模组管理器、资源包组织器，还有一键备份功能——比附魔台还神奇！</p>
                 </div>
                 
                 <div class="feature-card">
                     <div class="w-12 h-12 bg-minecraft-green pixel-border flex items-center justify-center mb-3">
                         <i class="fa-solid fa-users text-black text-xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">联机不再头疼</h3>
-                    <p>轻松连接服务器，设置自己的服务器比搭个泥土房子还简单！</p>
+                    <h3 class="text-xl font-bold mb-2" data-zh="联机不再头疼" data-en="Multiplayer Made Easy">联机不再头疼</h3>
+                    <p data-zh="轻松连接服务器，设置自己的服务器比搭个泥土房子还简单！" data-en="Easily connect to servers, set up your own server simpler than building a dirt house!">轻松连接服务器，设置自己的服务器比搭个泥土房子还简单！</p>
                 </div>
                 
                 <div class="feature-card">
                     <div class="w-12 h-12 bg-minecraft-green pixel-border flex items-center justify-center mb-3">
                         <i class="fa-solid fa-paintbrush text-black text-xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">百变外观</h3>
-                    <p>从草原到下界，各种主题任你选，让你的桌面比彩虹羊还多彩！</p>
+                    <h3 class="text-xl font-bold mb-2" data-zh="百变外观" data-en="Customizable Look">百变外观</h3>
+                    <p data-zh="从草原到下界，各种主题任你选，让你的桌面比彩虹羊还多彩！" data-en="From plains to Nether, various themes to choose from, make your desktop more colorful than rainbow sheep!">从草原到下界，各种主题任你选，让你的桌面比彩虹羊还多彩！</p>
                 </div>
                 
                 <div class="feature-card">
                     <div class="w-12 h-12 bg-minecraft-green pixel-border flex items-center justify-center mb-3">
                         <i class="fa-solid fa-shield-halved text-black text-xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">安全可靠</h3>
-                    <p>内置防护系统，比钻石盔甲还能抵御恶意模组的攻击！</p>
+                    <h3 class="text-xl font-bold mb-2" data-zh="安全可靠" data-en="Safe and Reliable">安全可靠</h3>
+                    <p data-zh="内置防护系统，比钻石盔甲还能抵御恶意模组的攻击！" data-en="Built-in protection system, better than diamond armor against malicious mods!">内置防护系统，比钻石盔甲还能抵御恶意模组的攻击！</p>
                 </div>
                 
                 <div class="feature-card">
                     <div class="w-12 h-12 bg-minecraft-green pixel-border flex items-center justify-center mb-3">
                         <i class="fa-solid fa-plug text-black text-xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">海量插件</h3>
-                    <p>数百种社区开发的插件，让你的系统比附魔金苹果还有料！</p>
+                    <h3 class="text-xl font-bold mb-2" data-zh="海量插件" data-en="Massive Plugins">海量插件</h3>
+                    <p data-zh="数百种社区开发的插件，让你的系统比附魔金苹果还有料！" data-en="Hundreds of community-developed plugins, make your system more loaded than enchanted golden apples!">数百种社区开发的插件，让你的系统比附魔金苹果还有料！</p>
                 </div>
             </div>
         </section>
 
-        <!-- 截图展示 -->
         <section class="mb-16">
-            <h2 class="text-3xl font-bold mb-8 text-center text-minecraft-green minecraft-text-shadow">截图展示</h2>
+            <h2 class="text-3xl font-bold mb-8 text-center text-minecraft-green minecraft-text-shadow" data-zh="截图展示" data-en="Screenshot Gallery">截图展示</h2>
             
             <div class="grid grid-cols-1 lg:grid-cols-1 gap-8">
                 <div class="pixel-border overflow-hidden hover:scale-[1.01] transition-transform duration-300">
-                    <img src="https://mcsystemdl.netlify.app/Minecraft10pic.png" 
+                    <img src="https://minecraft-os.netlify.app/Minecraft10pic.png" 
                          alt="我的世界操作系统桌面与游戏界面" 
                          class="w-full h-auto pixel-art">
                 </div>
-                <p class="text-center text-gray-300 mt-2"><i class="fa-solid fa-image mr-1"></i> 我的世界操作系统桌面环境与游戏界面展示 - 比末影龙的老巢还要酷炫！</p>
+                <p class="text-center text-gray-300 mt-2"><i class="fa-solid fa-image mr-1"></i> <span data-zh="我的世界操作系统桌面环境与游戏界面展示 - 比末影龙的老巢还要酷炫！" data-en="Minecraft OS desktop environment and game interface - cooler than the Ender Dragon's lair!">我的世界操作系统桌面环境与游戏界面展示 - 比末影龙的老巢还要酷炫！</span></p>
             </div>
         </section>
 
-        <!-- 行动号召 -->
         <section class="text-center mb-16">
             <div class="content-box inline-block">
-                <h2 class="text-3xl font-bold mb-6 text-minecraft-green minecraft-text-shadow">准备好开始方块冒险了吗?</h2>
-                <p class="text-lg mb-8 max-w-2xl mx-auto">加入全球数百万玩家，他们都已经抛弃了普通系统，选择了比下界合金还强大的我的世界操作系统！</p>
+                <h2 class="text-3xl font-bold mb-6 text-minecraft-green minecraft-text-shadow" data-zh="准备好开始方块冒险了吗?" data-en="Ready to Start Your Block Adventure?">准备好开始方块冒险了吗?</h2>
+                <p class="text-lg mb-8 max-w-2xl mx-auto" data-zh="加入全球数百万玩家，他们都已经抛弃了普通系统，选择了比下界合金还强大的我的世界操作系统！" data-en="Join millions of players worldwide who have ditched ordinary systems for Minecraft OS, stronger than Netherite!">加入全球数百万玩家，他们都已经抛弃了普通系统，选择了比下界合金还强大的我的世界操作系统！</p>
                 <div class="flex flex-col md:flex-row gap-4 justify-center">
-                    <a href="https://workdrive.zohopublic.com.cn/file/yjkvsbcaa516d906d42f1a5165035fb6dbb77" target="_blank" class="btn-pixel px-8 py-4 text-xl inline-flex items-center animate-pulse-glow">
-                        <i class="fa-solid fa-download mr-2"></i> 主链接下载 - 免费！
+                    <a href="https://www.123865.com/s/Swq2Td-Dce9A" target="_blank" class="btn-pixel px-8 py-4 text-xl inline-flex items-center animate-pulse-glow">
+                        <i class="fa-solid fa-download mr-2"></i> <span data-zh="主链接下载 - 免费！" data-en="Main Link Download - Free!">主链接下载 - 免费！</span>
                     </a>
-                    <a href="https://www.123865.com/s/Swq2Td-Dce9A" target="_blank" class="btn-pixel-secondary px-8 py-4 text-xl inline-flex items-center">
-                        <i class="fa-solid fa-shield-alt mr-2"></i> 备用下载 - 免费！
+                    <a href="https://files.zohopublic.com.cn/public/workdrive-public/download/yjkvsbcaa516d906d42f1a5165035fb6dbb77" target="_blank" class="btn-pixel-secondary px-8 py-4 text-xl inline-flex items-center">
+                        <i class="fa-solid fa-shield-alt mr-2"></i> <span data-zh="备用下载 - 免费！" data-en="Backup Download - Free!">备用下载 - 免费！</span>
                     </a>
                 </div>
-                <p class="mt-4 text-sm text-gray-300"><i class="fa-solid fa-face-smile-wink mr-1"></i> 不用担心，这些下载按钮后面没有藏着苦力怕！</p>
+                <p class="mt-4 text-sm text-gray-300"><i class="fa-solid fa-face-smile-wink mr-1"></i> <span data-zh="不用担心，这些下载按钮后面没有藏着苦力怕！" data-en="Don't worry, no creepers hiding behind these download buttons!">不用担心，这些下载按钮后面没有藏着苦力怕！</span></p>
             </div>
         </section>
     </main>
@@ -380,78 +390,127 @@
             <div class="flex flex-col md:flex-row justify-between">
                 <div class="mb-6 md:mb-0">
                     <div class="flex items-center mb-3">
-                        <div class="w-8 h-8 bg-minecraft-green pixel-border flex items-center justify-center mr-2">
-                            <i class="fa-solid fa-cube text-black"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-minecraft-green minecraft-text-shadow">我的世界操作系统</h3>
+                        <a href="https://mc.163.com" target="_blank" class="mr-2">
+                            <div class="w-8 h-8 bg-minecraft-green pixel-border flex items-center justify-center">
+                                <img src="https://mc.163.com/favicon.ico" alt="Minecraft Logo" class="w-6 h-6">
+                            </div>
+                        </a>
+                        <h3 class="text-xl font-bold text-minecraft-green minecraft-text-shadow" data-zh="我的世界操作系统" data-en="Minecraft OS">我的世界操作系统</h3>
                     </div>
-                    <p class="text-sm text-gray-400 max-w-xs">
+                    <p class="text-sm text-gray-400 max-w-xs" data-zh="为真正的矿工和冒险家打造的操作系统！比附魔钻石镐还好用！" data-en="An operating system built for true miners and adventurers! Better than an enchanted diamond pickaxe!">
                         为真正的矿工和冒险家打造的操作系统！比附魔钻石镐还好用！
                     </p>
                 </div>
                 
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
                     <div>
-                        <h4 class="font-bold mb-3 text-minecraft-green minecraft-text-shadow"><i class="fa-solid fa-link mr-1"></i> 链接</h4>
+                        <h4 class="font-bold mb-3 text-minecraft-green minecraft-text-shadow"><i class="fa-solid fa-link mr-1"></i> <span data-zh="链接" data-en="Links">链接</span></h4>
                         <ul class="space-y-2 text-sm">
-                            <li><a href="https://space.bilibili.com/3546636693277438" class="hover:text-minecraft-green transition-colors"><i class="fa-brands fa-bilibili mr-1"></i> 个人空间</a></li>
-                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-download mr-1"></i> 下载</a></li>
-                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-list-check mr-1"></i> 功能特性</a></li>
-                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-images mr-1"></i> 截图展示</a></li>
-                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-circle-question mr-1"></i> 支持</a></li>
+                            <li><a href="https://space.bilibili.com/3546636693277438" class="hover:text-minecraft-green transition-colors"><i class="fa-brands fa-bilibili mr-1"></i> <span data-zh="个人空间" data-en="Personal Space">个人空间</span></a></li>
+                            <li><a href="https://www.douyin.com/user/MS4wLjABAAAANr9qPx26QqoSkeXNmLx8uhxwcjYo8wg9wDSEvlpe5nE?from_tab_name=main" class="hover:text-minecraft-green transition-colors"><i class="fa-brands fa-tiktok mr-1"></i> <span data-zh="个人空间(Douyin)" data-en="Personal Space(Douyin)">个人空间(Douyin)</span></a></li>
+                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-download mr-1"></i> <span data-zh="下载" data-en="Download">下载</span></a></li>
+                            <li><a href="help.html" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-circle-question mr-1"></i> <span data-zh="支持" data-en="Support">支持</span></a></li>
+                        </ul>
+                    </div>
+
+		    <div>
+                        <h4 class="font-bold mb-3 text-minecraft-green minecraft-text-shadow"><i class="fa-solid fa-link mr-1"></i> <span data-zh="友情链接" data-en="Links">友情链接</span></h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="https://space.bilibili.com/3546636693277438" class="hover:text-minecraft-green transition-colors"><i class="fa-brands fa-bilibili mr-1"></i> <span data-zh="个人空间" data-en="Personal Space">个人空间</span></a></li>
+                            <li><a href="https://www.douyin.com/user/MS4wLjABAAAANr9qPx26QqoSkeXNmLx8uhxwcjYo8wg9wDSEvlpe5nE?from_tab_name=main" class="hover:text-minecraft-green transition-colors"><i class="fa-brands fa-tiktok mr-1"></i> <span data-zh="个人空间(Douyin)" data-en="Personal Space(Douyin)">个人空间(Douyin)</span></a></li>
+                            <li><a href="https://mcbroplugin.netlify.app" class="hover:text-minecraft-green transition-colors"><svg t="1774690121502" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4832" width="16" height="16"><path d="M668.995 897.725H499.011v-84.453a71.572 71.572 0 0 0-143.198 0v84.453H185.452a103.262 103.262 0 0 1-102.94-103.101v-169.93h84.184a71.572 71.572 0 1 0 0-143.198H82.621V311.134a102.939 102.939 0 0 1 102.67-102.939h120.13v-27.109a121.694 121.694 0 1 1 243.443 0v27.055h120.131a103.262 103.262 0 0 1 102.94 103.101v120.185h27.216a121.694 121.694 0 0 1 0 243.389h-27.217v120.131a103.262 103.262 0 0 1-102.939 102.778z" fill="#666666" p-id="4833"></path></svg> <span data-zh="浏览器插件商店" data-en="Plugin Store">浏览器插件商店</span></a></li>
+                            <li><a href="https://ziyanos.netlify.app" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-circle-question mr-1"></i> <span data-zh="ZiyanOS官网" data-en="ZiyanOS">ZiyanOS官网</span></a></li>
+			    <li><a href="https://minecraft-os.github.io/homepages" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-circle-question mr-1"></i> <span data-zh="我的主页" data-en="HomePages">我的主页</span></a></li>
                         </ul>
                     </div>
                     
                     <div>
-                        <h4 class="font-bold mb-3 text-minecraft-green minecraft-text-shadow"><i class="fa-solid fa-life-ring mr-1"></i> 支持</h4>
+                        <h4 class="font-bold mb-3 text-minecraft-green minecraft-text-shadow"><i class="fa-solid fa-life-ring mr-1"></i> <span data-zh="支持" data-en="Support">支持</span></h4>
                         <ul class="space-y-2 text-sm">
-                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-circle-info mr-1"></i> 帮助中心</a></li>
-                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-comments mr-1"></i> 社区论坛</a></li>
-                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-envelope mr-1"></i> 联系我们</a></li>
+                            <li><a href="help.html" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-circle-info mr-1"></i> <span data-zh="帮助中心" data-en="Help Center">帮助中心</span></a></li>
+                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-comments mr-1"></i> <span data-zh="社区论坛" data-en="Community Forum">社区论坛</span></a></li>
+                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-envelope mr-1"></i> <span data-zh="联系我们" data-en="Contact Us">联系我们</span></a></li>
                         </ul>
                     </div>
                     
                     <div>
-                        <h4 class="font-bold mb-3 text-minecraft-green minecraft-text-shadow"><i class="fa-solid fa-scale-balanced mr-1"></i> 法律</h4>
+                        <h4 class="font-bold mb-3 text-minecraft-green minecraft-text-shadow"><i class="fa-solid fa-scale-balanced mr-1"></i> <span data-zh="法律" data-en="Legal">法律</span></h4>
                         <ul class="space-y-2 text-sm">
-                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-shield mr-1"></i> 隐私政策</a></li>
-                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-file-contract mr-1"></i> 使用条款</a></li>
-                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-copyright mr-1"></i> 版权信息</a></li>
+                            <li><a href="Readme.html" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-shield mr-1"></i> <span data-zh="隐私政策" data-en="Privacy Policy">隐私政策</span></a></li>
+                            <li><a href="Readme.html" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-file-contract mr-1"></i> <span data-zh="使用条款" data-en="Terms of Use">使用条款</span></a></li>
+                            <li><a href="#" class="hover:text-minecraft-green transition-colors"><i class="fa-solid fa-copyright mr-1"></i> <span data-zh="版权信息" data-en="Copyright Info">版权信息</span></a></li>
                         </ul>
                     </div>
                 </div>
             </div>
             
             <div class="border-t border-gray-700 mt-8 pt-6 text-center text-sm text-gray-400">
-                <p><i class="fa-solid fa-triangle-exclamation mr-1"></i> 我的世界操作系统是一个非官方的社区项目，与Mojang Studios没有关联。</p>
-                <p class="mt-2"><i class="fa-solid fa-trademark mr-1"></i> Minecraft是Mojang Studios的商标。本网站不隶属于Mojang Studios。</p>
-                <p class="mt-2"><i class="fa-solid fa-skull-crossbones mr-1"></i> 警告：使用本系统可能导致您不想回到现实世界！</p>
+                <p><i class="fa-solid fa-triangle-exclamation mr-1"></i> <span data-zh="我的世界操作系统是一个非官方的社区项目，与Mojang Studios没有关联。" data-en="Minecraft OS is an unofficial community project, not affiliated with Mojang Studios.">我的世界操作系统是一个非官方的社区项目，与Mojang Studios没有关联。</span></p>
+                <p class="mt-2"><i class="fa-solid fa-trademark mr-1"></i> <span data-zh="Minecraft是Mojang Studios的商标。本网站不隶属于Mojang Studios。" data-en="Minecraft is a trademark of Mojang Studios. This site is not affiliated with Mojang Studios.">Minecraft是Mojang Studios的商标。本网站不隶属于Mojang Studios。</span></p>
+                <p class="mt-2"><i class="fa-solid fa-skull-crossbones mr-1"></i> <span data-zh="警告：使用本系统可能导致您不想回到现实世界！" data-en="Warning: Using this system may cause you to not want to return to the real world!">警告：使用本系统可能导致您不想回到现实世界！</span></p>
+                <p class="mt-2"><i class="fa-solid fa-certificate mr-1"></i> <span data-zh="网站备案号：京ICP备00000000号-1" data-en="Website Registration: JingICP Bei No. 00000000-1">网站备案号：京ICP备00000000号-1</span></p>
             </div>
             
-            <!-- 退回旧版UI选项 -->
             <div class="mt-6 text-center">
-                <a href="https://690e10ec80833075c7e46add--mcsystemdl.netlify.app/" class="inline-flex items-center text-gray-400 hover:text-minecraft-green transition-colors">
+                <a href="indexold.html" class="inline-flex items-center text-gray-400 hover:text-minecraft-green transition-colors">
                     <i class="fa-solid fa-clock-rotate-left mr-2"></i>
-                    <span>退回旧版UI</span>
+                    <span data-zh="退回旧版UI" data-en="Revert to Old UI">退回旧版UI</span>
                 </a>
             </div>
         </div>
     </footer>
 
     <script>
-        // 版本选项卡切换
+        let currentLanguage = 'zh';
+
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            
+            const elements = document.querySelectorAll('[data-zh], [data-en]');
+            elements.forEach(element => {
+                const text = element.getAttribute(`data-${lang}`);
+                if (text) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        const placeholderAttr = `data-${lang}-placeholder`;
+                        if (element.hasAttribute(placeholderAttr)) {
+                            element.placeholder = element.getAttribute(placeholderAttr);
+                        }
+                    } else {
+                        element.textContent = text;
+                    }
+                }
+            });
+            
+            const toggleBtn = document.getElementById('languageToggle');
+            if (toggleBtn) {
+                if (lang === 'zh') {
+                    toggleBtn.innerHTML = '<i class="fa-solid fa-globe mr-1"></i> English';
+                } else {
+                    toggleBtn.innerHTML = '<i class="fa-solid fa-globe mr-1"></i> 中文';
+                }
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
             const tabs = document.querySelectorAll('.version-tab');
             
             tabs.forEach(tab => {
                 tab.addEventListener('click', function() {
-                    // 移除所有选项卡的active类
                     tabs.forEach(t => t.classList.remove('active'));
-                    
-                    // 添加active类到当前选项卡
                     this.classList.add('active');
                 });
             });
+            
+            const languageToggle = document.getElementById('languageToggle');
+            if (languageToggle) {
+                languageToggle.addEventListener('click', function() {
+                    if (currentLanguage === 'zh') {
+                        switchLanguage('en');
+                    } else {
+                        switchLanguage('zh');
+                    }
+                });
+            }
         });
     </script>
 </body>
